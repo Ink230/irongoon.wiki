@@ -25,3 +25,6 @@ The only way to make everything different is to change the seed.
 
 See [Config Reference](https://github.com/Ink230/irongoon/wiki/Config-Reference)
 
+## What do I do?
+Unzip the latest rease and place all the files and folders 'as is' into the SC /mods folder.
+
