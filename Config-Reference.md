@@ -194,6 +194,14 @@ Given X as speed, X can be randomly generated at or below the upper bound.
 
 Given X as speed, X can be randomly generated at or above the lower bound.
 
+## statsVarianceMonsters
+| Value | Description |
+|---|---|
+|STOCK|Use no variance|
+|RANDOM_PERCENT_BOUND|Provide a random variance to each spawned mob. The base randomizer is the same for every mob, but additional variance is different on each monster spawn|
+
+Currently hardcoded to be +/- 20% of the already calculated values.
+
 
 ## Notes
 
