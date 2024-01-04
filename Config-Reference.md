@@ -25,6 +25,16 @@ To reroll your seed, generate a 16-bit hexadecimal number. A default seed is pro
 |MAINTAIN_STOCK|The stock monster body stats are used|
 |RANDOMIZE_STOCK_BOUNDS|Use the stock values of the mob but modify them by +/- 50%|
 
+## monsterDefenseFloor
+| Value | Description |
+|---|---|
+|int|Lowest value body defense may be for monsters|
+
+## monsterMagicDefenseFloor
+| Value | Description |
+|---|---|
+|int|Lowest value body magic defense may be for monsters|
+
 ## totalStatsMonstersUpperPercentBound
 | Value | Description |
 |---|---|
