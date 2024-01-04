@@ -23,6 +23,7 @@ To reroll your seed, generate a 16-bit hexadecimal number. A default seed is pro
 |---|---|
 |RANDOMIZE_BOUNDS|Attack and Magic Attack are summed. Defense and Magic Defense are summed. The two sums are multipled by 1.2, and then multipled by a random percentage (totalStatsMonstersBounds). This value is then split by a random ratio. These two values per sum are then assigned to the two originating values of each sum.|
 |MAINTAIN_STOCK|The stock monster body stats are used|
+|RANDOMIZE_STOCK_BOUNDS|Use the stock values of the mob but modify them by +/- 50%|
 
 ## totalStatsMonstersUpperPercentBound
 | Value | Description |
