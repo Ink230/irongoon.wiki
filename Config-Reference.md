@@ -9,6 +9,7 @@ To reroll your seed, generate a 16-bit hexadecimal number. A default seed is pro
 |RANDOMIZE_BOUNDS_PER_LEVEL|All character's body stats (Attack, Magic Attack, Defense, Magic Defense) are summed. A minimum and maximum is found from the sums. A random value in this bound is chosen as the available total stats per level for the character. These are then distributed (see below) to the body stats.|
 |MAINTAIN_STOCK|The character's body stats (Attack, Magic Attack, Defense, Magic Defense) are summed. They are randomly assigned back via a configured distribution.|
 |AVERAGE_ALL_CHARACTERS|Similar to RANDOMIZE_BOUNDS_PER_LEVEL but instead of choosing a minimum and maximum of the total stats per character, an average of the total stats is taken.|
+|STOCK|The character's body stats are not altered from the source .csv data file.|
 
 
 ## dragoonTotalStatsPerLevel
@@ -17,6 +18,7 @@ To reroll your seed, generate a 16-bit hexadecimal number. A default seed is pro
 |RANDOMIZE_BOUNDS_PER_LEVEL||
 |MAINTAIN_STOCK||
 |AVERAGE_ALL_CHARACTERS||
+|STOCK||
 
 ## monsterTotalStatsPerLevel
 | Value | Description |
@@ -202,6 +204,22 @@ Given X as speed, X can be randomly generated at or above the lower bound.
 
 Currently hardcoded to be +/- 20% of the already calculated values.
 
+## monsterElements
+| Value | Description |
+|---|---|
+|MAINTAIN_STOCK|Monster elements remain stock, they are not randomized.|
+|RANDOMIZE|Monster elements are randomized once.|
+|RANDOMIZE_RANDOM|Monster elements are randomized on every encounter.|
+|RANDOMIZE_AND_TYPINGS|Monster elements and monster immunities are randomized once.|
+|RANDOMIZE_RANDOM_AND_TYPINGS|Monster elements and monster immunities are randomized on every encounter.|
+
+## noElementMonsters
+| Value | Description |
+|---|---|
+|EXCLUDE|Do not include the 'No Element' element in monster immunity logic.|
+|INCLUDE|Include the 'No Element' element in monster immunity logic.|
+|ELEMENTS_ONLY|Include the 'No Element' element in only Monster element logic.|
+|IMMUNITIES_ONLY|Include the 'No Element' element in only Monster immunity logic.|
 
 ## Notes
 
