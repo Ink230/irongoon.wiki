@@ -1,6 +1,6 @@
 Place the following in a file named `config.yaml` in the /mods/irongoon folder. Not in the US folder.
 ```
-publicSeed: "7963AC95E13873B6"
+publicSeed: "AF51FA7B"
 bodyTotalStatsPerLevel: RANDOMIZE_BOUNDS_PER_LEVEL
 dragoonTotalStatsPerLevel: RANDOMIZE_BOUNDS_PER_LEVEL
 monsterTotalStats: RANDOMIZE_BOUNDS
@@ -25,4 +25,6 @@ speedStatMonsters: RANDOMIZE_BOUNDS
 speedStatMonstersUpperBound: 100
 speedStatMonstersLowerBoundedStatPerLevel: 30
 statsVarianceMonsters: RANDOM_PERCENT_BOUNDS
+monsterElements: RANDOMIZE
+noElementMonsters: EXCLUDE
 ```
