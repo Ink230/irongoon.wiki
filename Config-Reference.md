@@ -1,7 +1,7 @@
 ## publicSeed
 This is the base seed used to generate the randomness in the randomizer. By using a fixed seed, the randomizer will play the same on repeated playthroughs for different people.
 
-To reroll your seed, generate a 16-bit hexadecimal number. A default seed is provided but it is expected to change this seed (and for each playthrough).
+To reroll your seed, generate a 32-bit hexadecimal number (8 digits). A default seed is provided but it is expected to change this seed (and for each playthrough).
 
 ## bodyTotalStatsPerLevel
 | Value | Description |
