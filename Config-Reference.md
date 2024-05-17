@@ -187,7 +187,7 @@ Given X as monster HP, X can be decreased by the percent bounds value.
 
 Given X as speed, X can be randomly generated at or below the upper bound.
 
-## speedStatMonstersLowerBoundedStatPerLevel
+## speedStatMonstersLowerBound
 | Value | Description |
 |---|---|
 |Int32|Will dictate what lower limit percent point modifier is used to adjust monster HP|
