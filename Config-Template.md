@@ -1,3 +1,5 @@
+## Irongoon Randomizer v0.4.5
+
 Place the following in a file named `config.yaml` in the /mods/irongoon folder. Not in the US folder.
 ```
 # Seed
