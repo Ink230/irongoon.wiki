@@ -7,3 +7,4 @@
 7. Use interfaces smartly, not excessively.
 8. Remember the mod is small-scale, small-scale things are much easier to refactor if needed.
 9. 100 developers could add a randomizer each with few conflicts.
+10. Navigating and debugging dictates naming, not length or logical sense.
