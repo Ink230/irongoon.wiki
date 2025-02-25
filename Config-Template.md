@@ -1,30 +1,67 @@
 Place the following in a file named `config.yaml` in the /mods/irongoon folder. Not in the US folder.
 ```
-publicSeed: "AF51FA7B"
+# Seed
+publicSeed: 2F055604
+# Characters
 bodyTotalStatsPerLevel: RANDOMIZE_BOUNDS_PER_LEVEL
+bodyTotalStatsDistributionPerLevel: RANDOM
+hpStatPerLevel: RANDOMIZE_BOUNDS_PER_LEVEL
+hpStatUpperPercentBound: 150
+hpStatLowerPercentBound: 75
+speedStatPerLevel: RANDOMIZE_BOUNDS
+speedStatUpperPercentBound: 150
+speedStatLowerPercentBound: 30
+# Dragoons
 dragoonTotalStatsPerLevel: RANDOMIZE_BOUNDS_PER_LEVEL
-monsterTotalStats: RANDOMIZE_BOUNDS
-monsterDefenseFloor: 50
-monsterMagicDefenseFloor: 50
-NonBaselineStatsUpperPercentBound: 150
-NonBaselineStatsLowerPercentBound: 50
+dragoonTotalStatsDistributionPerLevel: RANDOM
+# Monsters
+monsterTotalStatsPerLevel: RANDOMIZE_BOUNDS
 totalStatsMonstersUpperPercentBound: 150
 totalStatsMonstersLowerPercentBound: 50
-bodyTotalStatsBounds: STOCK
-dragoonStatsBounds: STOCK
-bodyTotalStatsDistributionPerLevel: RANDOM
-dragoonTotalStatsDistributionPerLevel: RANDOM
-hpStatPerLevel: RANDOMIZE_BOUNDS_PERCENT_MODIFIED_PER_LEVEL
-hpStatUpperPercentBound: 150
-hpStatLowerPercentBound: 50
-speedStatPerLevel: RANDOMIZE_BOUNDS
+monsterDefenseFloor: 50
+monsterMagicDefenseFloor: 50
 hpStatMonsters: RANDOMIZE_BOUNDS
 hpStatMonstersUpperPercentBound: 150
 hpStatMonstersLowerPercentBound: 50
 speedStatMonsters: RANDOMIZE_BOUNDS
-speedStatMonstersUpperBound: 100
-speedStatMonstersLowerBoundedStatPerLevel: 30
+speedStatMonstersUpperBound: 70
+speedStatMonstersLowerBound: 30
 statsVarianceMonsters: RANDOM_PERCENT_BOUNDS
 monsterElements: RANDOMIZE
 noElementMonsters: EXCLUDE
+# Shops
+shopAvailability: STOCK
+shopQuantity: RANDOMIZE_BOUNDS
+shopQuantityUpperBound: 8
+shopQuantityLowerBound: 1
+shopQuantityLogic: RESPECT_SHOP_CONTENTS
+shopContents: RANDOMIZE_ITEMS
+shopContentsItemPool: []
+shopContentsEquipmentPool: []
+shopContentsRecalled: [
+  "lod:sachet", "lod:enemy_healing_potion", "lod:psyche_bomb",
+  "lod:psyche_bomb_x", "lod:soul_eater", "lod:ultimate_wargod",
+  "lod:legend_casque", "lod:armor_of_legend", "lod:phantom_shield"
+]
+shopDuplicates: NONE
+# Chests
+# Drops
+# Items
+itemCarryLimit: 0
+# Enemies
+# Sound
+# Options
+# Custom
+# Scaling
+# Additions
+# Randomizer
+useRandomSeedOnNewCampaign: FALSE
+# Party
+# Encounters
+battleStage: RANDOM
+battleStageList: []
+battleMusic: RANDOM
+escapeChance: RANDOMIZE_BOUNDS
+escapeChanceUpperBound: 99
+escapeChanceLowerBound: 1
 ```
