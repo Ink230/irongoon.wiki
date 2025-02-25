@@ -1,7 +1,16 @@
+*config.yaml reloads on loading a Save. No need to restart Severed Chains.*
+
 ## publicSeed
 This is the base seed used to generate the randomness in the randomizer. By using a fixed seed, the randomizer will play the same on repeated playthroughs for different people.
 
-To reroll your seed, generate a 32-bit hexadecimal number (8 digits). A default seed is provided but it is expected to change this seed (and for each playthrough).
+To reroll your seed, generate a 32-bit hexadecimal number (8 digits). A default seed is provided but it is expected to change this seed (and for each playthrough). [Dragoon mods](https://dragoonmods.com/mods/irongoon) has a seed generator.
+
+## useRandomSeedOnNewCampaign
+When `TRUE` a seed will be generated for your Campaign automatically. This Campaign seed will be saved to your Campaign. Only this seed will be used, not the publicSeed above. If you make another Campaign, that Campaign will have a different seed.
+
+When `FALSE` only the publicSeed above will be used. This publicSeed will apply to any Campaign loaded with Irongoon.
+
+For long-term playthroughs (where you save and don't restart on game over) setting this to `TRUE` is recommended. For fast restarts with a single pre-ready Campaign save, use `FALSE`.
 
 ## bodyTotalStatsPerLevel
 | Value | Description |
@@ -110,7 +119,8 @@ Not implemented
 |---|---|
 |MAINTAIN_STOCK|The stock HP of the character is used|
 |RANDOMIZE_BOUNDS_PER_LEVEL|The HP stat of a character is calculated between the lowest and highest values found in the .csv character data of all characters HP on a per level basis |
-|RANDOMIZE_STOCK_BOUNDS|The stock HP stat of a character is calculated by a percent modifier from percentage point bounds|
+|RANDOMIZE_STOCK_BOUNDS|The stock HP difference per level is modified by a randomly rolled but fixed modifier for every level|
+|RANDOMIZE_RANDOM_STOCK_BOUNDS|The stock HP difference per level is modified by a randomly rolled modifier for every level|
 |RANDOMIZE_BOUNDS_PERCENT_MODIFIED_PER_LEVEL|Same as RANDOMIZE_BOUNDS_PER_LEVEL except the available HP points per level is adjusted by a percentage modifier by percentage point bounds|
 
 
@@ -207,19 +217,154 @@ Currently hardcoded to be +/- 20% of the already calculated values.
 ## monsterElements
 | Value | Description |
 |---|---|
-|MAINTAIN_STOCK|Monster elements remain stock, they are not randomized.|
-|RANDOMIZE|Monster elements are randomized once.|
-|RANDOMIZE_RANDOM|Monster elements are randomized on every encounter.|
-|RANDOMIZE_AND_TYPINGS|Monster elements and monster immunities are randomized once.|
-|RANDOMIZE_RANDOM_AND_TYPINGS|Monster elements and monster immunities are randomized on every encounter.|
+|MAINTAIN_STOCK|Monster elements remain stock, they are not randomized|
+|RANDOMIZE|Monster elements are randomized once|
+|RANDOMIZE_RANDOM|Monster elements are randomized on every encounter|
+|RANDOMIZE_AND_TYPINGS|Monster elements and monster immunities are randomized once|
+|RANDOMIZE_RANDOM_AND_TYPINGS|Monster elements and monster immunities are randomized on every encounter|
 
 ## noElementMonsters
 | Value | Description |
 |---|---|
-|EXCLUDE|Do not include the 'No Element' element in monster immunity logic.|
-|INCLUDE|Include the 'No Element' element in monster immunity logic.|
-|ELEMENTS_ONLY|Include the 'No Element' element in only Monster element logic.|
-|IMMUNITIES_ONLY|Include the 'No Element' element in only Monster immunity logic.|
+|EXCLUDE|Do not include the 'No Element' element in monster immunity logic|
+|INCLUDE|Include the 'No Element' element in monster immunity logic|
+|ELEMENTS_ONLY|Include the 'No Element' element in only Monster element logic|
+|IMMUNITIES_ONLY|Include the 'No Element' element in only Monster immunity logic|
+
+
+## battleStage
+| Value | Description |
+|---|---|
+|STOCK|Battle stages are vanilla|
+|RANDOM|Battle stages are randomized|
+|RANDOM_FIXED_ENCOUNTER|Battle stages are randomized but fixed per encounter|
+|RANDOM_FIXED_SUBMAP|Battle stages are randomized but fixed per submap|
+
+## battleStageList
+Comma separated list of battle stage ids (int) you wish to roll from.
+
+Example: `battleStageList: [3, 5, 29, 95]`
+
+## battleMusic
+| Value | Description |
+|---|---|
+|STOCK|Battle music is vanilla|
+|RANDOM|Battle music is randomized|
+
+Valid music ids: `0, 1, 2, 16, 17, 18, 19`
+
+## escapeChance
+| Value | Description |
+|---|---|
+|STOCK||
+|RANDOM_BOUNDS|Randomize a random escape chance on every encounter by provided bounds|
+|RANDOM_BOUNDS_FIXED_ENCOUNTER|Randomize a fixed escape chance per encounter by provided bounds|
+|RANDOM_BOUNDS_FIXED_SUBMAP|Randomize a fixed escape chance per submap by provided bounds|
+|NO_ESCAPE|No escape possible|
+|COWARD|Always be able to escape|
+
+## escapeChanceUpperBound
+| Value | Description |
+|---|---|
+|Int32|Will dictate what upper limit percent is permitted for escape chance rolls|
+
+## escapeChanceLowerBound
+| Value | Description |
+|---|---|
+|Int32|Will dictate what lower limit percent is permitted for escape chance rolls|
+
+## shopAvailability
+| Value | Description |
+|---|---|
+|STOCK|All shops will be enabled as vanilla|
+|RANDOM|Random shops will be disabled|
+|NO_SHOPS|All shops will be disabled|
+|NO_ITEMS|Items in shops will be recalled|
+|NO_EQUIPMENT|Equipment in shops will be recalled| 
+
+## shopQuantity
+| Value | Description |
+|---|---|
+|STOCK|All shops will have their vanilla shop quantities|
+|RANDOMIZE_BOUNDS|Randomize the amount of shop quantity by bounds per shop|
+
+## shopQuantityUpperBound
+| Value | Description |
+|---|---|
+|Int32|Will dictate what upper limit percent is permitted for shop quantity|
+
+## shopQuantityLowerBound
+| Value | Description |
+|---|---|
+|Int32|Will dictate what lower limit percent is permitted for shop quantity|
+
+## shopQuantityLogic
+| Value | Description |
+|---|---|
+|RESPECT_SHOP_CONTENTS|Defaults to respecting the `shopContents` setting|
+|FILL_ALL|Ignores `shopContents` and fills all empty shop quantities|
+
+This setting configures how shops fill empty quantity. If a vanilla shop has only 4 quantity but the randomizer gave it 8 quantity, the question arises on how to 'fill' those remaining 4 quantities.
+
+`RESPECT_SHOP_CONTENTS` will respect the selection in `shopContents`. If `RANDOMIZE_ITEMS` is selected alongside `RESPECT_SHOP_CONTENTS`, then equipment shops with only equipment items will not be filled out if that shop rolled higher than its vanilla shop quantity. Likewise, if it was rolled lower, no equipment will be removed.
+
+If a shop has mixed inventory, `RESPECT_SHOP_CONTENTS` will be ignored.
+
+## shopContents
+| Value | Description |
+|---|---|
+|STOCK|Shop contents will be as vanilla minus any other shop settings|
+|RANDOMIZE_ITEMS|Items in shops will be randomized|
+|RANDOMIZE_EQUIPMENT|Equipment in shops will be randomized|
+|RANDOMIZE_ALL|Items and equipment in shops will be randomized distinctly|
+|RANDOMIZE_ALL_MIXED|Items and equipment in shops will be randomized together|
+
+`RANDOMIZE_ALL` will produce 4 randomized items and 4 randomized equipment if the shop contents originally had 4 items and 4 equipment.
+`RANDOMIZE_ALL_MIXED` will produce any 8 of randomized items and equipment if the shop contents originally had 4 items and 4 equipment.
+
+## shopContentsRecalled
+Comma separated list of item and equipment registryIds to remove from shops.
+
+Example: `shopContentsRecalled: [
+  "lod:sachet", "lod:enemy_healing_potion", "lod:psyche_bomb",
+  "lod:psyche_bomb_x", "lod:soul_eater", "lod:ultimate_wargod",
+  "lod:legend_casque", "lod:armor_of_legend", "lod:phantom_shield"
+]`
+
+This setting will always be enforced and is never overriden.
+
+When `RESPECT_SHOP_CONTENTS` is respected, no item or equipment will replace the recalled inventory.
+
+Otherwise, the recalled inventory slot will attempt to be filled randomly or through a valid pool.
+
+## shopContentsItemPool
+Comma separated list of items that are only permitted to be in shops and to be rolled from in the randomizer.
+
+Example: `shopContentsItemPool: [ "lod:sachet", "lod:enemy_healing_potion", "lod:psyche_bomb" ]`
+
+In the above example only (3) items will be found in item shops. Sachet, Enemy Healing Potion, and Pysche Bomb.
+
+## shopContentsEquipmentPool
+Comma separated list of equipment that are only permitted to be in shops and to be rolled from in the randomizer.
+
+Example: `shopContentsItemPool: [ "lod:bastard_sword" ]`
+
+In the above example only (1) equipment will be found in equipment shops. Bastard Sword.
+
+## shopDuplicates
+| Value | Description |
+|---|---|
+|NONE|No shop will have duplicate inventory|
+|ANY|Shops can have duplicate inventory|
+
+Purpose of `ANY` is support for future settings where shops have an `stock quantity` for each inventory item.
+
+## itemCarryLimit
+The amount you can carry of an item in your Inventory.
+
+Example: `itemCarryLimit: 2`
+
+You will only be able to carry 2 of any item. So you can carry 2 Burn Out and 2 Healing Potions. If you acquire another Healing Potion from Shops / Chests / ?Drops?, you will receive the appropriate error.
 
 ## Notes
 
