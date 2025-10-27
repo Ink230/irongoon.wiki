@@ -1,4 +1,4 @@
-## Irongoon Randomizer v0.4.5
+## Irongoon Randomizer v0.4.8
 
 Place the following in a file named `config.yaml` in the /mods/irongoon folder. Not in the US folder.
 ```
@@ -13,6 +13,9 @@ hpStatLowerPercentBound: 75
 speedStatPerLevel: RANDOMIZE_BOUNDS
 speedStatUpperPercentBound: 150
 speedStatLowerPercentBound: 30
+characterElements: RANDOM_CAMPAIGN
+characterNoElement: FALSE
+characterElementOverride: [] # positional (ex dart first): ["skip", "fire", "water", "wind", "earth", "dark", "light", "thunder", "noelement", "divine"]
 # Dragoons
 dragoonTotalStatsPerLevel: RANDOMIZE_BOUNDS_PER_LEVEL
 dragoonTotalStatsDistributionPerLevel: RANDOM
@@ -49,7 +52,7 @@ shopDuplicates: NONE
 # Chests
 # Drops
 # Items
-itemCarryLimit: 0
+itemCarryLimit: 2
 # Enemies
 # Sound
 # Options
@@ -57,7 +60,7 @@ itemCarryLimit: 0
 # Scaling
 # Additions
 # Randomizer
-useRandomSeedOnNewCampaign: FALSE
+useRandomSeedOnNewCampaign: TRUE
 # Party
 # Encounters
 battleStage: RANDOM
