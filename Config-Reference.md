@@ -1,4 +1,4 @@
-## Irongoon Randomizer v0.4.5
+## Irongoon Randomizer v0.4.8
 
 *config.yaml reloads on loading a Save. No need to restart Severed Chains.*
 
@@ -233,6 +233,26 @@ Currently hardcoded to be +/- 20% of the already calculated values.
 |ELEMENTS_ONLY|Include the 'No Element' element in only Monster element logic|
 |IMMUNITIES_ONLY|Include the 'No Element' element in only Monster immunity logic|
 
+## characterElements
+| Value | Description |
+|---|---|
+|STOCK|Use the stock elements loaded in Severed Chains for the available characters|
+|RANDOM_CAMPAIGN|Randomize uniquely all character elements once for the entire campaign (shuffle)|
+|RANDOM_BATTLE|Randomize uniquely all character elements per each battle (shuffle)|
+
+## characterNoElement
+Permits the NoElement element to be a rollable element.
+
+## characterElementOverride
+List of elements by character position (of character registry loaded by SC) to force an element.
+
+All elements are still shuffled uniquely but overrides will be overwrite any randomizations.
+
+Example: `characterElementOverride: [
+  "skip", "light", "noelement", "skip"
+]`
+
+In the stock character registry Dart will not be given an override (rollable random element), Lavitz will be give Light, Shana NoElement, and Rose will be left to be randomized as with Dart. Haschel, Albert, Meru, Kongol, and Miranda are also left to be randomized despite no further options provided for them.
 
 ## battleStage
 | Value | Description |
