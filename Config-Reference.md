@@ -254,6 +254,64 @@ Example: `characterElementOverride: [
 
 In the stock character registry Dart will not be given an override (rollable random element), Lavitz will be give Light, Shana NoElement, and Rose will be left to be randomized as with Dart. Haschel, Albert, Meru, Kongol, and Miranda are also left to be randomized despite no further options provided for them.
 
+## enableAllCharacters
+| Value | Description |
+|---|---|
+|STOCK|Leave character progression vanilla|
+|PERMANENTLY|Enable on characters forever|
+|STORY_CONTROLLED|Enable all characters initially but let the story dictate thereafter|
+
+Notes
+* In-submap scripts that manipulate party flags will require gamestate editor to fix
+* Only works on new campaign start elsewise will need gamestate editor to correct party state once
+* We enable all chars on submap load, good debug tip
+
+## battleParty
+| Value | Description |
+|---|---|
+|STOCK|Use the stock party in the character swap screen|
+|RANDOM_CAMPAIGN|Randomize the battle party once for the entire campaign|
+|RANDOM_BATTLE|Randomize the battle party differently for every battle|
+
+Characters must be enabled (Character Swap Screen) for them to be included in the randomization.
+
+## battlePartyOverride
+| Value | Description |
+|---|---|
+|[]|Will override any randomizations and insert the character id(s) in its respective slot(s)|
+
+To force Rose in Slot 0, Meru in Slot 1, and to have Slot 2 remain randomized:
+
+`battlePartyOverride: [3, 6]`
+
+## battlePartySize
+| Value | Description |
+|---|---|
+|Int32|The size of the battle party to generate|
+
+Further SC support or mods are needed to support above 3 battlePartySize. Though Irongoon should work seamlessly.
+
+## battlePartyPool
+| Value | Description |
+|---|---|
+|[]|List of character ids to include in the battle party generation|
+
+Empty list will use all enabled characters (0x1). Provided character ids must also be enabled to be chosen.
+
+To only have Rose and Meru be apart of the character chosen for the battle party randomization
+
+`battlePartyPool: [3, 6]`
+
+battlePartyOverride will take priority and ignore this option.
+
+## battlePartyDuplicate
+| Value | Description |
+|---|---|
+|TRUE|Characters may appear in the battle party more than once|
+|FALSE|Character may only appear once in the battle party|
+
+If there are not enough unique characters to fill the battlePartySize then the generated battle party will only contain the number of valid choices.
+
 ## battleStage
 | Value | Description |
 |---|---|
