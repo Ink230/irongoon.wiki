@@ -1,4 +1,4 @@
-## Irongoon Randomizer v0.4.8
+## Irongoon Randomizer v0.4.9
 
 *config.yaml reloads on loading a Save. No need to restart Severed Chains.*
 
@@ -304,7 +304,7 @@ To only have Rose and Meru be apart of the character chosen for the battle party
 
 battlePartyOverride will take priority and ignore this option.
 
-## battlePartyDuplicate
+## battlePartyDuplicates
 | Value | Description |
 |---|---|
 |TRUE|Characters may appear in the battle party more than once|
