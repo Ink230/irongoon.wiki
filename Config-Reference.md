@@ -1,4 +1,4 @@
-## Irongoon Randomizer v0.4.9
+## Irongoon Randomizer v0.4.11
 
 *config.yaml reloads on loading a Save. No need to restart Severed Chains.*
 
