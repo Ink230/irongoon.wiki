@@ -1,7 +1,8 @@
-## Irongoon Randomizer v0.4.8
+## Irongoon Randomizer config template
 
-Place the following in a file named `config.yaml` in the /mods/irongoon folder. Not in the US folder.
-```
+Place the following in a file named `config.yaml` in the `mods/irongoon` folder, not the `US` folder.
+
+```yaml
 # Seed
 publicSeed: 2F055604
 # Characters
@@ -16,9 +17,19 @@ speedStatLowerPercentBound: 30
 characterElements: RANDOM_CAMPAIGN
 characterNoElement: FALSE
 characterElementOverride: [] # positional (ex dart first): ["skip", "fire", "water", "wind", "earth", "dark", "light", "thunder", "noelement", "divine"]
+# Party
+enableAllCharacters: PERMANENTLY # only works on new campaign start
+battleParty: RANDOM_BATTLE
+battlePartyOverride: [] # slot0: rose, slot1: meru, slot2: randomized would be ex: [3, 6]
+battlePartySize: 3
+battlePartyPool: [] # list of char ids to randomize from ex: [4,0,2,5], empty is all available
+battlePartyDuplicates: TRUE
 # Dragoons
 dragoonTotalStatsPerLevel: RANDOMIZE_BOUNDS_PER_LEVEL
 dragoonTotalStatsDistributionPerLevel: RANDOM
+dragoonElements: RANDOM_CAMPAIGN
+dragoonNoElement: FALSE
+dragoonElementOverride: [] # positional by character id; built-in aliases or full registry ids such as mod_id:element_id
 # Monsters
 monsterTotalStatsPerLevel: RANDOMIZE_BOUNDS
 totalStatsMonstersUpperPercentBound: 150
@@ -40,7 +51,7 @@ shopQuantity: RANDOMIZE_BOUNDS
 shopQuantityUpperBound: 8
 shopQuantityLowerBound: 1
 shopQuantityLogic: RESPECT_SHOP_CONTENTS
-shopContents: RANDOMIZE_ITEMS
+shopContents: RANDOMIZE_ALL
 shopContentsItemPool: []
 shopContentsEquipmentPool: []
 shopContentsRecalled: [
@@ -55,13 +66,14 @@ shopDuplicates: NONE
 itemCarryLimit: 2
 # Enemies
 # Sound
+# Data sources
+csvDataOverrides: FALSE
 # Options
 # Custom
 # Scaling
 # Additions
 # Randomizer
 useRandomSeedOnNewCampaign: TRUE
-# Party
 # Encounters
 battleStage: RANDOM
 battleStageList: []

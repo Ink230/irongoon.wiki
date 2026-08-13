@@ -1,460 +1,476 @@
-## Irongoon Randomizer v0.4.11
+# Irongoon configuration reference
 
-*config.yaml reloads on loading a Save. No need to restart Severed Chains.*
+Irongoon reloads `config.yaml` when a save is loaded, so Severed Chains does not need to be restarted after most configuration changes. Place the file at `mods/irongoon/config.yaml`, not inside the `US` folder.
+
+Option names and enum values are case-sensitive. This reference follows the bundled `config.yaml` order.
+
+## Seed
 
 ## publicSeed
-This is the base seed used to generate the randomness in the randomizer. By using a fixed seed, the randomizer will play the same on repeated playthroughs for different people.
 
-To reroll your seed, generate a 32-bit hexadecimal number (8 digits). A default seed is provided but it is expected to change this seed (and for each playthrough). [Dragoon mods](https://dragoonmods.com/mods/irongoon) has a seed generator.
+The base seed used for deterministic randomization. Use an eight-digit, 32-bit hexadecimal value such as `2F055604`.
 
-## useRandomSeedOnNewCampaign
-When `TRUE` a seed will be generated for your Campaign automatically. This Campaign seed will be saved to your Campaign. Only this seed will be used, not the publicSeed above. If you make another Campaign, that Campaign will have a different seed.
+When `useRandomSeedOnNewCampaign` is `FALSE`, this seed applies to every campaign loaded with Irongoon. When it is `TRUE`, a campaign-specific seed is generated and saved when a new campaign starts.
 
-When `FALSE` only the publicSeed above will be used. This publicSeed will apply to any Campaign loaded with Irongoon.
-
-For long-term playthroughs (where you save and don't restart on game over) setting this to `TRUE` is recommended. For fast restarts with a single pre-ready Campaign save, use `FALSE`.
+## Characters
 
 ## bodyTotalStatsPerLevel
+
+Controls the total points available for Attack, Magic Attack, Defense, and Magic Defense at each character level.
+
 | Value | Description |
 |---|---|
-|RANDOMIZE_BOUNDS_PER_LEVEL|All character's body stats (Attack, Magic Attack, Defense, Magic Defense) are summed. A minimum and maximum is found from the sums. A random value in this bound is chosen as the available total stats per level for the character. These are then distributed (see below) to the body stats.|
-|MAINTAIN_STOCK|The character's body stats (Attack, Magic Attack, Defense, Magic Defense) are summed. They are randomly assigned back via a configured distribution.|
-|AVERAGE_ALL_CHARACTERS|Similar to RANDOMIZE_BOUNDS_PER_LEVEL but instead of choosing a minimum and maximum of the total stats per character, an average of the total stats is taken.|
-|STOCK|The character's body stats are not altered from the source .csv data file.|
-
-
-## dragoonTotalStatsPerLevel
-| Value | Description |
-|---|---|
-|RANDOMIZE_BOUNDS_PER_LEVEL||
-|MAINTAIN_STOCK||
-|AVERAGE_ALL_CHARACTERS||
-|STOCK||
-
-## monsterTotalStatsPerLevel
-| Value | Description |
-|---|---|
-|RANDOMIZE_BOUNDS|Attack and Magic Attack are summed. Defense and Magic Defense are summed. The two sums are multipled by 1.2, and then multipled by a random percentage (totalStatsMonstersBounds). This value is then split by a random ratio. These two values per sum are then assigned to the two originating values of each sum.|
-|MAINTAIN_STOCK|The stock monster body stats are used|
-|RANDOMIZE_STOCK_BOUNDS|Use the stock values of the mob but modify them by +/- 50%|
-
-## monsterDefenseFloor
-| Value | Description |
-|---|---|
-|int|Lowest value body defense may be for monsters|
-
-## monsterMagicDefenseFloor
-| Value | Description |
-|---|---|
-|int|Lowest value body magic defense may be for monsters|
-
-## totalStatsMonstersUpperPercentBound
-| Value | Description |
-|---|---|
-|Int32|Will dictate what upper limit percent point modifier is used to adjust monster body stats|
-
-**Example**
-
-Given X as a monster stat, the X stat can be increased by a maximum of the upper bound.
-
-150 => +50% maximum increase of X
-
-## totalStatsMonstersLowerPercentBound
-| Value | Description |
-|---|---|
-|Int32|Will dictate what lower limit percent point modifier is used to adjust monster body stats|
-
-**Example**
-
-Given X as a monster stat, the X stat can be decreased by a maximum of the lower bound.
-
-50 => -50% maximum decrease of X
-
-## nonBaselineStatsUpperPercentBound
-| Value | Description |
-|---|---|
-|Int32|Will dictate what upper limit percent point modifier is used to adjust character HP and speed|
-
-**Example**
-
-Given X as a stat, the X stat can be increased by a maximum of the upper bound.
-
-150 => +50% maximum increase of X
-
-## nonBaselineStatsLowerPercentBound
-| Value | Description |
-|---|---|
-|Int32|Will dictate what lower limit percent point modifier is used to adjust character HP and speed|
-
-**Example**
-
-Given X as a stat, the X stat can be decreased by a maximum of the lower bound.
-
-50 => -50% maximum decrease of X
-
-## bodyTotalStatsBounds
-Not implemented
-
-## dragoonStatsBounds
-Not implemented
+| `RANDOMIZE_BOUNDS_PER_LEVEL` | Randomizes the total between the lowest and highest character totals available at that level |
+| `MAINTAIN_STOCK` | Keeps each character's stock total, then redistributes it using `bodyTotalStatsDistributionPerLevel` |
+| `AVERAGE_ALL_CHARACTERS` | Uses the average total across all characters at that level, then redistributes it |
+| `STOCK` | Uses the stock stat values without redistributing them |
 
 ## bodyTotalStatsDistributionPerLevel
-| Value | Description |
-|---|---|
-|RANDOMIZE|The distribution of body stats is different per level but is unique to each character|
-|DABAS_FIXED|The distribution of body stats is fixed per level but is unique to each character|
-|DABAS_PER_LEVEL|The distribution of body stats is fixed per level but the distribution is shuffled per level|
-|DABAS_FIXED_CUSTOM|Not implemented|
-|DABAS_PER_LEVEL_CUSTOM|Not implemented|
 
-## dragoonTotalStatsDistributionPerLevel
+Controls how the selected total is distributed among the four character body stats.
+
 | Value | Description |
 |---|---|
-|RANDOMIZE|The distribution of dragoon stats is different per level but is unique to each character|
-|DABAS_FIXED|The distribution of dragoon stats is fixed per level but is unique to each character|
-|DABAS_PER_LEVEL|The distribution of dragoon stats is fixed per level but the distribution is shuffled per level|
-|DABAS_FIXED_CUSTOM|Not implemented|
-|DABAS_PER_LEVEL_CUSTOM|Not implemented|
+| `RANDOM` | Uses a random distribution for each character and level |
+| `DABAS_FIXED` | Uses one Dabas-style distribution per character across all levels |
+| `DABAS_PER_LEVEL` | Uses a Dabas-style distribution that may change by level |
+| `DABAS_FIXED_CUSTOM` | Reserved custom fixed distribution mode; not implemented |
+| `DABAS_PER_LEVEL_CUSTOM` | Reserved custom per-level distribution mode; not implemented |
 
 ## hpStatPerLevel
+
 | Value | Description |
 |---|---|
-|MAINTAIN_STOCK|The stock HP of the character is used|
-|RANDOMIZE_BOUNDS_PER_LEVEL|The HP stat of a character is calculated between the lowest and highest values found in the .csv character data of all characters HP on a per level basis |
-|RANDOMIZE_STOCK_BOUNDS|The stock HP difference per level is modified by a randomly rolled but fixed modifier for every level|
-|RANDOMIZE_RANDOM_STOCK_BOUNDS|The stock HP difference per level is modified by a randomly rolled modifier for every level|
-|RANDOMIZE_BOUNDS_PERCENT_MODIFIED_PER_LEVEL|Same as RANDOMIZE_BOUNDS_PER_LEVEL except the available HP points per level is adjusted by a percentage modifier by percentage point bounds|
-
+| `MAINTAIN_STOCK` | Uses stock character HP |
+| `RANDOMIZE_BOUNDS_PER_LEVEL` | Randomizes HP between the lowest and highest character HP values available at each level |
+| `RANDOMIZE_STOCK_BOUNDS` | Applies one seeded percentage modifier to the character's stock HP progression |
+| `RANDOMIZE_RANDOM_STOCK_BOUNDS` | Applies a newly rolled percentage modifier to stock HP when recalculated |
+| `RANDOMIZE_BOUNDS_PERCENT_MODIFIED_PER_LEVEL` | Randomizes within the per-level character bounds and applies the configured percentage bounds |
 
 ## hpStatUpperPercentBound
-| Value | Description |
-|---|---|
-|Int32|Will dictate what upper limit percent point modifier is used to adjust character HP for hpStatPerLevel = RANDOMIZE_BOUNDS_PERCENT_MODIFIED_PER_LEVEL|
 
-**Example**
-
-Given X as character HP, X can be increased by the percent bounds value.
-
-150 => +50% maximum increase of X
+The upper percentage-point bound used by character HP modes that apply percentage modifiers. `150` permits up to a 50% increase.
 
 ## hpStatLowerPercentBound
-| Value | Description |
-|---|---|
-|Int32|Will dictate what lower limit percent point modifier is used to adjust character HP for hpStatPerLevel = RANDOMIZE_BOUNDS_PERCENT_MODIFIED_PER_LEVEL|
 
-**Example**
-
-Given X as character HP, X can be decreased by the percent bounds value.
-
-50 => -50% maximum reduction of X
+The lower percentage-point bound used by character HP modes that apply percentage modifiers. `75` permits up to a 25% decrease.
 
 ## speedStatPerLevel
+
 | Value | Description |
 |---|---|
-|MAINTAIN_STOCK|The stock speed stat of the character is used|
-|RANDOMIZE_BOUNDS|The speed stat of a character is calculated between the lowest and highest values found in the .csv character data of all characters|
-|RANDOMIZE_RANDOM_BOUNDS|The stock speed stat of the character is calculated by a random percentage between two percentage point bounds. Uses nonBaselineStats bounds.|
+| `MAINTAIN_STOCK` | Uses stock character Speed |
+| `RANDOMIZE_BOUNDS` | Randomizes Speed between the lowest and highest character values available at that level |
+| `RANDOMIZE_RANDOM_BOUNDS` | Applies a random percentage modifier to the character's stock Speed using the configured bounds |
 
-## hpStatMonsters
-| Value | Description |
-|---|---|
-|MAINTAIN_STOCK|The stock HP stat of the monster is used|
-|RANDOMIZE_BOUNDS|The HP stat is calculated by a random percentage between two percentage point bounds|
+## speedStatUpperPercentBound
 
-## hpStatMonstersUpperPercentBound
-| Value | Description |
-|---|---|
-|Int32|Will dictate what upper limit percent point modifier is used to adjust monster HP|
+The upper percentage-point bound used by `speedStatPerLevel: RANDOMIZE_RANDOM_BOUNDS`. `150` permits up to a 50% increase over stock Speed.
 
-**Example**
+## speedStatLowerPercentBound
 
-Given X as monster HP, X can be increased by the percent bounds value.
-
-150 => +50% maximum increase of X
-
-## hpStatMonstersLowerPercentBound
-| Value | Description |
-|---|---|
-|Int32|Will dictate what lower limit percent point modifier is used to adjust monster HP|
-
-**Example**
-
-Given X as monster HP, X can be decreased by the percent bounds value.
-
-50 => -50% maximum reduction of X
-
-## speedStatMonsters
-| Value | Description |
-|---|---|
-|MAINTAIN_STOCK|The stock speed stat of the monster is used|
-|RANDOMIZE_BOUNDS|The speed stat is calculated between two given bounds|
-|RANDOMIZE_RANDOM_BOUNDS|The speed stat is calculated as RANDOMIZE_BOUNDS but is recalculated randomly on each monster stat load|
-
-## speedStatMonstersUpperBound
-| Value | Description |
-|---|---|
-|Int32|Will dictate what upper limit percent point modifier is used to adjust monster HP|
-
-**Example**
-
-Given X as speed, X can be randomly generated at or below the upper bound.
-
-## speedStatMonstersLowerBound
-| Value | Description |
-|---|---|
-|Int32|Will dictate what lower limit percent point modifier is used to adjust monster HP|
-
-**Example**
-
-Given X as speed, X can be randomly generated at or above the lower bound.
-
-## statsVarianceMonsters
-| Value | Description |
-|---|---|
-|STOCK|Use no variance|
-|RANDOM_PERCENT_BOUND|Provide a random variance to each spawned mob. The base randomizer is the same for every mob, but additional variance is different on each monster spawn|
-
-Currently hardcoded to be +/- 20% of the already calculated values.
-
-## monsterElements
-| Value | Description |
-|---|---|
-|MAINTAIN_STOCK|Monster elements remain stock, they are not randomized|
-|RANDOMIZE|Monster elements are randomized once|
-|RANDOMIZE_RANDOM|Monster elements are randomized on every encounter|
-|RANDOMIZE_AND_TYPINGS|Monster elements and monster immunities are randomized once|
-|RANDOMIZE_RANDOM_AND_TYPINGS|Monster elements and monster immunities are randomized on every encounter|
-
-## noElementMonsters
-| Value | Description |
-|---|---|
-|EXCLUDE|Do not include the 'No Element' element in monster immunity logic|
-|INCLUDE|Include the 'No Element' element in monster immunity logic|
-|ELEMENTS_ONLY|Include the 'No Element' element in only Monster element logic|
-|IMMUNITIES_ONLY|Include the 'No Element' element in only Monster immunity logic|
+The lower percentage-point bound used by `speedStatPerLevel: RANDOMIZE_RANDOM_BOUNDS`. `30` permits up to a 70% decrease from stock Speed.
 
 ## characterElements
+
+Controls normal-form character elements independently from Dragoon elements.
+
 | Value | Description |
 |---|---|
-|STOCK|Use the stock elements loaded in Severed Chains for the available characters|
-|RANDOM_CAMPAIGN|Randomize uniquely all character elements once for the entire campaign (shuffle)|
-|RANDOM_BATTLE|Randomize uniquely all character elements per each battle (shuffle)|
+| `STOCK` | Uses each character's stock element |
+| `RANDOM_CAMPAIGN` | Assigns a seeded element roster for the campaign |
+| `RANDOM_BATTLE` | Assigns a new element roster for each battle |
+
+Campaign and battle assignments shuffle the stock character-element roster, so duplicate stock elements remain possible where they already occur.
 
 ## characterNoElement
-Permits the NoElement element to be a rollable element.
+
+When `TRUE`, No Element has a 50% chance to replace one non-overridden randomized character slot. Divine is rolled separately with its existing 50% insertion rule. This setting has no effect with `characterElements: STOCK`.
 
 ## characterElementOverride
-List of elements by character position (of character registry loaded by SC) to force an element.
 
-All elements are still shuffled uniquely but overrides will be overwrite any randomizations.
+A positional list by character ID: Dart, Lavitz, Shana, Rose, Haschel, Albert, Meru, Kongol, and Miranda. Use `skip` or an empty value to leave a slot randomized.
 
-Example: `characterElementOverride: [
-  "skip", "light", "noelement", "skip"
-]`
+Built-in values are `fire`, `water`, `wind`, `earth`, `dark`, `light`, `thunder`, `noelement`, and `divine`.
 
-In the stock character registry Dart will not be given an override (rollable random element), Lavitz will be give Light, Shana NoElement, and Rose will be left to be randomized as with Dart. Haschel, Albert, Meru, Kongol, and Miranda are also left to be randomized despite no further options provided for them.
+```yaml
+characterElementOverride: ["skip", "light", "noelement", "skip"]
+```
+
+In this example Dart and Rose remain randomized, Lavitz is Light, and Shana is No Element. Overrides apply only to randomized character-element modes.
+
+## Party
 
 ## enableAllCharacters
+
 | Value | Description |
 |---|---|
-|STOCK|Leave character progression vanilla|
-|PERMANENTLY|Enable on characters forever|
-|STORY_CONTROLLED|Enable all characters initially but let the story dictate thereafter|
+| `STOCK` | Leaves character availability under normal story control |
+| `PERMANENTLY` | Enables all characters and keeps them enabled |
+| `STORY_CONTROLLED` | Enables all characters initially, then allows story progression to control them |
 
-Notes
-* In-submap scripts that manipulate party flags will require gamestate editor to fix
-* Only works on new campaign start elsewise will need gamestate editor to correct party state once
-* We enable all chars on submap load, good debug tip
+This option only initializes correctly when starting a new campaign. Existing campaigns may require the Severed Chains game-state editor to correct party flags.
 
 ## battleParty
+
 | Value | Description |
 |---|---|
-|STOCK|Use the stock party in the character swap screen|
-|RANDOM_CAMPAIGN|Randomize the battle party once for the entire campaign|
-|RANDOM_BATTLE|Randomize the battle party differently for every battle|
+| `STOCK` | Keeps the current battle party |
+| `RANDOM_CAMPAIGN` | Uses a seeded randomized party assignment |
+| `RANDOM_BATTLE` | Randomizes the party for each battle |
 
-Characters must be enabled (Character Swap Screen) for them to be included in the randomization.
+Only enabled characters are eligible.
 
 ## battlePartyOverride
-| Value | Description |
-|---|---|
-|[]|Will override any randomizations and insert the character id(s) in its respective slot(s)|
 
-To force Rose in Slot 0, Meru in Slot 1, and to have Slot 2 remain randomized:
+A positional list of character IDs that locks specific battle-party slots. Omitted slots remain randomized.
 
-`battlePartyOverride: [3, 6]`
+```yaml
+battlePartyOverride: [3, 6]
+```
+
+This places Rose in slot 0 and Meru in slot 1, leaving the remaining configured slot randomized. Overrides take priority over `battlePartyPool` and must reference enabled characters.
 
 ## battlePartySize
-| Value | Description |
-|---|---|
-|Int32|The size of the battle party to generate|
 
-Further SC support or mods are needed to support above 3 battlePartySize. Though Irongoon should work seamlessly.
+The requested party size from `1` through `3`.
 
 ## battlePartyPool
-| Value | Description |
-|---|---|
-|[]|List of character ids to include in the battle party generation|
 
-Empty list will use all enabled characters (0x1). Provided character ids must also be enabled to be chosen.
+A list of enabled character IDs eligible for randomized slots. An empty list uses every enabled character.
 
-To only have Rose and Meru be apart of the character chosen for the battle party randomization
-
-`battlePartyPool: [3, 6]`
-
-battlePartyOverride will take priority and ignore this option.
+```yaml
+battlePartyPool: [0, 3, 6]
+```
 
 ## battlePartyDuplicates
+
 | Value | Description |
 |---|---|
-|TRUE|Characters may appear in the battle party more than once|
-|FALSE|Character may only appear once in the battle party|
+| `TRUE` | Allows the same character to fill more than one randomized slot |
+| `FALSE` | Uses each character at most once |
 
-If there are not enough unique characters to fill the battlePartySize then the generated battle party will only contain the number of valid choices.
+When duplicates are disabled and the eligible pool is smaller than `battlePartySize`, the generated party contains only the available unique characters.
 
-## battleStage
+## Dragoons
+
+## dragoonTotalStatsPerLevel
+
+Controls the total points available for Dragoon Attack, Magic Attack, Defense, and Magic Defense at each Dragoon level.
+
 | Value | Description |
 |---|---|
-|STOCK|Battle stages are vanilla|
-|RANDOM|Battle stages are randomized|
-|RANDOM_FIXED_ENCOUNTER|Battle stages are randomized but fixed per encounter|
-|RANDOM_FIXED_SUBMAP|Battle stages are randomized but fixed per submap|
+| `RANDOMIZE_BOUNDS_PER_LEVEL` | Randomizes the total between the lowest and highest Dragoon totals available at that level |
+| `MAINTAIN_STOCK` | Keeps each character's stock Dragoon total, then redistributes it |
+| `AVERAGE_ALL_CHARACTERS` | Uses the average Dragoon total across all characters at that level, then redistributes it |
+| `STOCK` | Uses the stock Dragoon stat values without redistributing them |
 
-## battleStageList
-Comma separated list of battle stage ids (int) you wish to roll from.
+## dragoonTotalStatsDistributionPerLevel
 
-Example: `battleStageList: [3, 5, 29, 95]`
+Controls how the selected total is distributed among the four Dragoon stats.
 
-## battleMusic
 | Value | Description |
 |---|---|
-|STOCK|Battle music is vanilla|
-|RANDOM|Battle music is randomized|
+| `RANDOM` | Uses a random distribution for each character and Dragoon level |
+| `DABAS_FIXED` | Uses one Dabas-style distribution per character across all Dragoon levels |
+| `DABAS_PER_LEVEL` | Uses a Dabas-style distribution that may change by Dragoon level |
+| `DABAS_FIXED_CUSTOM` | Reserved custom fixed distribution mode; not implemented |
+| `DABAS_PER_LEVEL_CUSTOM` | Reserved custom per-level distribution mode; not implemented |
 
-Valid music ids: `0, 1, 2, 16, 17, 18, 19`
+## dragoonElements
 
-## escapeChance
+Controls Dragoon-form elements independently from `characterElements`.
+
 | Value | Description |
 |---|---|
-|STOCK||
-|RANDOM_BOUNDS|Randomize a random escape chance on every encounter by provided bounds|
-|RANDOM_BOUNDS_FIXED_ENCOUNTER|Randomize a fixed escape chance per encounter by provided bounds|
-|RANDOM_BOUNDS_FIXED_SUBMAP|Randomize a fixed escape chance per submap by provided bounds|
-|NO_ESCAPE|No escape possible|
-|COWARD|Always be able to escape|
+| `STOCK` | Uses Severed Chains' stock Dragoon element, including Divine Dragoon Dart |
+| `RANDOM_CAMPAIGN` | Assigns each Dragoon a seeded element for the campaign |
+| `RANDOM_BATTLE` | Assigns each Dragoon an element for the current battle |
+| `RANDOM_TRANSFORM` | Rolls an element when that character transforms and keeps it until detransformation |
 
-## escapeChanceUpperBound
+Campaign and battle modes assign without replacement while unique eligible elements remain, then reuse the pool if necessary. Every registered built-in or custom element is eligible except No Element and Divine, which receive their special handling below.
+
+Only the Dragoon's resolved defending element changes. Attack elements, Dragoon spells, items, enemies, weaknesses, resistances, immunities, equipment effects, custom-element behavior, and Dragoon Space effects continue to use Severed Chains' normal combat logic.
+
+## dragoonNoElement
+
+For campaign and battle modes, `TRUE` enables the existing 50% No Element insertion rule. Divine has a separate 50% insertion rule whether this setting is enabled or not. Explicit override slots are never replaced.
+
+For `RANDOM_TRANSFORM`, `TRUE` adds No Element to the equally weighted transform pool; Divine is always in that pool.
+
+## dragoonElementOverride
+
+A positional list by character ID. Use `skip` or an empty value to leave a slot randomized. Overrides apply to all randomized Dragoon modes and are ignored by `STOCK`.
+
+Accepted built-in aliases are `fire`, `water`, `wind`, `earth`, `dark`, `light`, `thunder`, `none`, `noelement`, and `divine`. Custom elements use their full registry ID.
+
+```yaml
+dragoonElementOverride: ["fire", "skip", "example_mod:cosmic"]
+```
+
+This forces Dart to Fire and Shana to `example_mod:cosmic`, while Lavitz and all unlisted Dragoons remain randomized. An invalid alias or registry ID stops loading with the affected character index in the error.
+
+## Monsters
+
+## monsterTotalStatsPerLevel
+
+Controls Attack, Magic Attack, Defense, and Magic Defense for monsters.
+
 | Value | Description |
 |---|---|
-|Int32|Will dictate what upper limit percent is permitted for escape chance rolls|
+| `RANDOMIZE_BOUNDS` | Randomizes combined offensive and defensive stat totals using the configured percentage bounds |
+| `MAINTAIN_STOCK` | Uses stock monster body stats |
+| `RANDOMIZE_STOCK_BOUNDS` | Applies the configured percentage bounds to each monster's stock values |
 
-## escapeChanceLowerBound
+## totalStatsMonstersUpperPercentBound
+
+The upper percentage-point modifier for monster body stats. `150` permits up to a 50% increase.
+
+## totalStatsMonstersLowerPercentBound
+
+The lower percentage-point modifier for monster body stats. `50` permits up to a 50% decrease.
+
+## monsterDefenseFloor
+
+The minimum randomized monster Defense value.
+
+## monsterMagicDefenseFloor
+
+The minimum randomized monster Magic Defense value.
+
+## hpStatMonsters
+
 | Value | Description |
 |---|---|
-|Int32|Will dictate what lower limit percent is permitted for escape chance rolls|
+| `MAINTAIN_STOCK` | Uses stock monster HP |
+| `RANDOMIZE_BOUNDS` | Applies a seeded percentage modifier to stock monster HP using the configured bounds |
+
+## hpStatMonstersUpperPercentBound
+
+The upper percentage-point modifier for monster HP. `150` permits up to a 50% increase.
+
+## hpStatMonstersLowerPercentBound
+
+The lower percentage-point modifier for monster HP. `50` permits up to a 50% decrease.
+
+## speedStatMonsters
+
+| Value | Description |
+|---|---|
+| `MAINTAIN_STOCK` | Uses stock monster Speed |
+| `RANDOMIZE_BOUNDS` | Assigns a seeded Speed between the configured absolute bounds |
+| `RANDOMIZE_RANDOM_BOUNDS` | Rolls a new Speed between the configured absolute bounds whenever monster stats are loaded |
+
+## speedStatMonstersUpperBound
+
+The highest absolute Speed value generated by randomized monster Speed modes.
+
+## speedStatMonstersLowerBound
+
+The lowest absolute Speed value generated by randomized monster Speed modes.
+
+## statsVarianceMonsters
+
+| Value | Description |
+|---|---|
+| `STOCK` | Applies no additional spawn variance |
+| `RANDOM_PERCENT_BOUNDS` | Applies an additional random variance when each monster spawns |
+
+The current variance range is hardcoded to ±20% of the already calculated values.
+
+## monsterElements
+
+| Value | Description |
+|---|---|
+| `MAINTAIN_STOCK` | Uses the stock monster element and elemental immunity |
+| `RANDOMIZE` | Assigns a seeded randomized monster element while retaining stock immunity |
+| `RANDOMIZE_RANDOM` | Rolls a monster element each time its stats are loaded while retaining stock immunity |
+| `RANDOMIZE_AND_TYPINGS` | Assigns seeded randomized element and elemental immunity values |
+| `RANDOMIZE_RANDOM_AND_TYPINGS` | Rolls element and elemental immunity values each time monster stats are loaded |
+
+## noElementMonsters
+
+Controls whether No Element is eligible for randomized monster elements and immunities.
+
+| Value | Description |
+|---|---|
+| `EXCLUDE` | Excludes No Element from both randomized elements and immunities |
+| `INCLUDE` | Includes No Element in both randomized elements and immunities |
+| `ELEMENTS_ONLY` | Includes No Element only as a monster element |
+| `IMMUNITIES_ONLY` | Includes No Element only as an elemental immunity |
+
+## Shops
 
 ## shopAvailability
+
 | Value | Description |
 |---|---|
-|STOCK|All shops will be enabled as vanilla|
-|RANDOM|Random shops will be disabled|
-|NO_SHOPS|All shops will be disabled|
-|NO_ITEMS|Items in shops will be recalled|
-|NO_EQUIPMENT|Equipment in shops will be recalled| 
+| `STOCK` | Keeps every shop available |
+| `RANDOM` | Deterministically randomizes whether each shop has inventory |
+| `NO_SHOPS` | Removes all shop inventory |
+| `NO_ITEMS` | Removes items while retaining equipment |
+| `NO_EQUIPMENT` | Removes equipment while retaining items |
 
 ## shopQuantity
+
 | Value | Description |
 |---|---|
-|STOCK|All shops will have their vanilla shop quantities|
-|RANDOMIZE_BOUNDS|Randomize the amount of shop quantity by bounds per shop|
+| `STOCK` | Keeps the shop's stock inventory count |
+| `RANDOMIZE_BOUNDS` | Assigns a seeded inventory count between the configured bounds |
 
 ## shopQuantityUpperBound
-| Value | Description |
-|---|---|
-|Int32|Will dictate what upper limit percent is permitted for shop quantity|
+
+The maximum inventory count for `shopQuantity: RANDOMIZE_BOUNDS`.
 
 ## shopQuantityLowerBound
-| Value | Description |
-|---|---|
-|Int32|Will dictate what lower limit percent is permitted for shop quantity|
+
+The minimum inventory count for `shopQuantity: RANDOMIZE_BOUNDS`.
 
 ## shopQuantityLogic
+
+Controls how newly created inventory slots are filled when randomized quantity exceeds the prepared shop contents.
+
 | Value | Description |
 |---|---|
-|RESPECT_SHOP_CONTENTS|Defaults to respecting the `shopContents` setting|
-|FILL_ALL|Ignores `shopContents` and fills all empty shop quantities|
+| `RESPECT_SHOP_CONTENTS` | Respects item-only or equipment-only content modes when filling compatible shops |
+| `FILL_ALL` | Fills every generated slot regardless of the original shop's inventory type |
 
-This setting configures how shops fill empty quantity. If a vanilla shop has only 4 quantity but the randomizer gave it 8 quantity, the question arises on how to 'fill' those remaining 4 quantities.
-
-`RESPECT_SHOP_CONTENTS` will respect the selection in `shopContents`. If `RANDOMIZE_ITEMS` is selected alongside `RESPECT_SHOP_CONTENTS`, then equipment shops with only equipment items will not be filled out if that shop rolled higher than its vanilla shop quantity. Likewise, if it was rolled lower, no equipment will be removed.
-
-If a shop has mixed inventory, `RESPECT_SHOP_CONTENTS` will be ignored.
+Mixed-inventory shops may fill with both inventory types under either mode.
 
 ## shopContents
+
 | Value | Description |
 |---|---|
-|STOCK|Shop contents will be as vanilla minus any other shop settings|
-|RANDOMIZE_ITEMS|Items in shops will be randomized|
-|RANDOMIZE_EQUIPMENT|Equipment in shops will be randomized|
-|RANDOMIZE_ALL|Items and equipment in shops will be randomized distinctly|
-|RANDOMIZE_ALL_MIXED|Items and equipment in shops will be randomized together|
+| `STOCK` | Keeps stock shop entries after quantity, pool, and recall processing |
+| `RANDOMIZE_ITEMS` | Randomizes item entries and retains equipment entries |
+| `RANDOMIZE_EQUIPMENT` | Randomizes equipment entries and retains item entries |
+| `RANDOMIZE_ALL` | Randomizes items as items and equipment as equipment |
+| `RANDOMIZE_ALL_MIXED` | Randomizes every entry from a mixed item-and-equipment selection |
 
-`RANDOMIZE_ALL` will produce 4 randomized items and 4 randomized equipment if the shop contents originally had 4 items and 4 equipment.
-`RANDOMIZE_ALL_MIXED` will produce any 8 of randomized items and equipment if the shop contents originally had 4 items and 4 equipment.
-
-## shopContentsRecalled
-Comma separated list of item and equipment registryIds to remove from shops.
-
-Example: `shopContentsRecalled: [
-  "lod:sachet", "lod:enemy_healing_potion", "lod:psyche_bomb",
-  "lod:psyche_bomb_x", "lod:soul_eater", "lod:ultimate_wargod",
-  "lod:legend_casque", "lod:armor_of_legend", "lod:phantom_shield"
-]`
-
-This setting will always be enforced and is never overriden.
-
-When `RESPECT_SHOP_CONTENTS` is respected, no item or equipment will replace the recalled inventory.
-
-Otherwise, the recalled inventory slot will attempt to be filled randomly or through a valid pool.
+`RANDOMIZE_ALL` preserves each slot's inventory type. `RANDOMIZE_ALL_MIXED` allows any randomized slot to become either an item or equipment.
 
 ## shopContentsItemPool
-Comma separated list of items that are only permitted to be in shops and to be rolled from in the randomizer.
 
-Example: `shopContentsItemPool: [ "lod:sachet", "lod:enemy_healing_potion", "lod:psyche_bomb" ]`
+A list of full item registry IDs eligible for randomized item slots. An empty list uses all registered items after recalls are removed.
 
-In the above example only (3) items will be found in item shops. Sachet, Enemy Healing Potion, and Pysche Bomb.
+```yaml
+shopContentsItemPool: ["lod:healing_potion", "lod:burn_out"]
+```
 
 ## shopContentsEquipmentPool
-Comma separated list of equipment that are only permitted to be in shops and to be rolled from in the randomizer.
 
-Example: `shopContentsItemPool: [ "lod:bastard_sword" ]`
+A list of full equipment registry IDs eligible for randomized equipment slots. An empty list uses all registered equipment after recalls are removed.
 
-In the above example only (1) equipment will be found in equipment shops. Bastard Sword.
+```yaml
+shopContentsEquipmentPool: ["lod:bastard_sword"]
+```
+
+## shopContentsRecalled
+
+A list of full item or equipment registry IDs removed from stock preparation and random selection. Recalled entries are also removed from explicitly configured pools.
+
+```yaml
+shopContentsRecalled: ["lod:sachet", "lod:psyche_bomb_x"]
+```
 
 ## shopDuplicates
+
 | Value | Description |
 |---|---|
-|NONE|No shop will have duplicate inventory|
-|ANY|Shops can have duplicate inventory|
+| `NONE` | Prevents duplicate randomized entries within a shop |
+| `ANY` | Allows duplicate randomized entries within a shop |
 
-Purpose of `ANY` is support for future settings where shops have an `stock quantity` for each inventory item.
+## Items
 
 ## itemCarryLimit
-The amount you can carry of an item in your Inventory.
 
-Example: `itemCarryLimit: 2`
+Sets the maximum combined quantity of each item that may be received when inventory is granted. `0` disables Irongoon's per-item carry limit.
 
-You will only be able to carry 2 of any item. So you can carry 2 Burn Out and 2 Healing Potions. If you acquire another Healing Potion from Shops / Chests / ?Drops?, you will receive the appropriate error.
+```yaml
+itemCarryLimit: 2
+```
+
+With this value, the player may hold up to two of each individual item type.
+
+## Additions
+
+There are currently no Addition-specific configuration keys in `config.yaml`.
+
+## Data
+
+## csvDataOverrides
+
+Controls whether files in `mods/irongoon/irongoon-data` override data available directly from Severed Chains.
+
+| Value | Description |
+|---|---|
+| `FALSE` | Prefers supported Severed Chains data; uses CSV only when SC cannot provide the complete table |
+| `TRUE` | Uses a matching CSV as the authoritative source when that file exists; otherwise falls back to supported Severed Chains data |
+
+Selected CSV data is validated and fails with a contextual error if invalid. Irongoon does not silently fall through from an invalid selected source.
+
+## Seed behavior
+
+## useRandomSeedOnNewCampaign
+
+| Value | Description |
+|---|---|
+| `TRUE` | Generates and saves a new campaign seed when a new campaign starts |
+| `FALSE` | Uses `publicSeed` for every campaign |
+
+Use `TRUE` for normal long-term campaigns. `FALSE` is useful when repeatedly restarting from the same prepared save and intentionally reproducing the same public seed.
+
+## Encounters
+
+## battleStage
+
+| Value | Description |
+|---|---|
+| `STOCK` | Uses the stock battle stage |
+| `RANDOM` | Rolls a battle stage each time |
+| `RANDOM_FIXED_ENCOUNTER` | Uses a seeded stage fixed by encounter ID |
+| `RANDOM_FIXED_SUBMAP` | Uses a seeded stage fixed by submap ID |
+
+## battleStageList
+
+A list of battle-stage IDs used as the randomization pool. An empty list uses the full built-in stage-ID range.
+
+```yaml
+battleStageList: [3, 5, 29, 95]
+```
+
+## battleMusic
+
+| Value | Description |
+|---|---|
+| `STOCK` | Uses the stock battle music |
+| `RANDOM` | Randomly selects one of Irongoon's supported battle tracks |
+
+The supported Severed Chains music indexes are `702`, `707`, `712`, `717`, `722`, `727`, and `732`.
+
+## escapeChance
+
+| Value | Description |
+|---|---|
+| `STOCK` | Uses the stock encounter escape chance |
+| `RANDOMIZE_BOUNDS` | Rolls an escape chance between the configured bounds each time |
+| `RANDOMIZE_BOUNDS_FIXED_ENCOUNTER` | Uses a seeded escape chance fixed by encounter ID |
+| `RANDOMIZE_BOUNDS_FIXED_SUBMAP` | Uses a seeded escape chance fixed by submap ID |
+| `NO_ESCAPE` | Sets escape chance to 0% |
+| `COWARD` | Sets escape chance to 100% |
+
+## escapeChanceUpperBound
+
+The maximum escape percentage generated by a randomized escape mode.
+
+## escapeChanceLowerBound
+
+The minimum escape percentage generated by a randomized escape mode.
 
 ## Notes
 
-- Per Level
-  - We calculate the stats on a per level basis, so you can be super unlucky (very very low stat) or super lucky (very very high stat). Thus, if you gain 13 HP at level x, then at level x+1 if you gain 5 points, you will have a total of 18 HP.
-- Percentage Points
-  - 50 is -50%
-  - 150 is +50%
-  - Lower bound will throw error if it is not below 100
-- CSV Data
-  - Is considered the single source of truth
-  - All logic is intended to work with any CSV data
-  - Feel free to modify the CSV data files
+- Per-level stats accumulate normally, so unusually high or low rolls at one level remain part of later totals
+- Percentage bounds use `100` as stock, `50` as −50%, and `150` as +50%
+- Lower percentage bounds must be below `100`
+- Campaign and fixed modes derive deterministic results from the active Irongoon seed
+- Changing installed mods can change Dragoon-element campaign results when those mods register additional eligible elements
