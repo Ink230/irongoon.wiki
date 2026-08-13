@@ -210,6 +210,247 @@ dragoonElementOverride: ["fire", "skip", "example_mod:cosmic"]
 
 This forces Dart to Fire and Shana to `example_mod:cosmic`, while Lavitz and all unlisted Dragoons remain randomized. An invalid alias or registry ID stops loading with the affected character index in the error.
 
+## dragoonSpellUnlocks
+
+Controls which Dragoon spell occupies each character's existing unlock slot. Default: `STOCK`.
+
+| Value | Description |
+|---|---|
+| `STOCK` | Keeps every spell in its registered unlock slot |
+| `RANDOMIZE_SEQUENCE` | Applies a seeded, character-local permutation to eligible spell IDs while preserving every slot's spirit and Dragoon-level criteria |
+
+Sequence randomization processes every character, including characters enabled by `enableAllCharacters`, and preserves each character's number and timing of unlock milestones. It leaves an unprofiled custom spell in its original slot and does nothing when a character has fewer than two eligible spells. Because spell IDs move across the existing bounded schedule, a character is not left waiting from character level 1 through 50 for another spell.
+
+Irongoon rebuilds the sequence whenever a save is loaded. Changing the seed or this mode on an existing save intentionally recomputes unlocked spells from the character's current Dragoon level and spirit criteria; the old spell-ID mapping is not migrated.
+
+## dragoonSpellRandomizationPool
+
+Controls the source pool for stat, element, and complete effect-package shuffles. Default: `GLOBAL`.
+
+| Value | Description |
+|---|---|
+| `PER_CHARACTER` | Shuffles eligible values only among spells registered to the same character |
+| `GLOBAL` | Shuffles eligible values among all profiled player Dragoon spells |
+
+This setting does not add items, battle items, or healing items to any pool.
+
+## dragoonSpellStats
+
+Controls scalar spell metadata. Default: `STOCK`.
+
+| Value | Description |
+|---|---|
+| `STOCK` | Keeps stock power, MP cost, accuracy, and status chance |
+| `SHUFFLE` | Shuffles each enabled scalar field using `dragoonSpellRandomizationPool` |
+| `RANDOMIZE_BOUNDS` | Generates each enabled scalar field within its configured bounds |
+| `RANDOMIZE_RANDOM` | Seed-selects `STOCK`, `SHUFFLE`, or `RANDOMIZE_BOUNDS` independently for each enabled scalar field |
+
+All results are deterministic for the active Irongoon seed, character template, base spell, and configuration. Except under `dragoonSpellEffects: RANDOMIZE_RAW`, the first unlocked spell's MP cost is capped at the character's Dragoon-level-1 maximum MP.
+
+## dragoonSpellRandomizePower
+
+When `TRUE`, includes normalized damage, healing, drain, and regeneration potency in `dragoonSpellStats`. Default: `TRUE`.
+
+## dragoonSpellPowerLowerPercentBound
+
+The minimum percentage of a spell's source potency used by bounded power generation. Default: `50`.
+
+## dragoonSpellPowerUpperPercentBound
+
+The maximum percentage of a spell's source potency used by bounded power generation. Default: `150`.
+
+## dragoonSpellRandomizeMpCost
+
+When `TRUE`, includes MP cost in `dragoonSpellStats`. Default: `TRUE`.
+
+## dragoonSpellMpCostLowerBound
+
+The minimum generated MP cost. Default: `1`.
+
+## dragoonSpellMpCostUpperBound
+
+The maximum generated MP cost. Default: `80`.
+
+## dragoonSpellRandomizeAccuracy
+
+When `TRUE`, includes spell and status hit accuracy in `dragoonSpellStats`. Default: `FALSE`.
+
+## dragoonSpellAccuracyLowerBound
+
+The minimum generated accuracy percentage. Default: `75`.
+
+## dragoonSpellAccuracyUpperBound
+
+The maximum generated accuracy percentage. Default: `100`.
+
+## dragoonSpellRandomizeStatusChance
+
+When `TRUE`, includes status chance when the resolved spell applies a status. Default: `TRUE`.
+
+## dragoonSpellStatusChanceLowerBound
+
+The minimum generated status application percentage. Default: `25`.
+
+## dragoonSpellStatusChanceUpperBound
+
+The maximum generated status application percentage. Default: `100`.
+
+## dragoonSpellElements
+
+Controls each profiled player Dragoon spell's attack element. Default: `STOCK`.
+
+| Value | Description |
+|---|---|
+| `STOCK` | Keeps the base spell's registered element |
+| `SHUFFLE` | Shuffles elements using `dragoonSpellRandomizationPool` |
+| `RANDOMIZE` | Assigns a seeded element from the registered eligible-element pool |
+
+## dragoonSpellNoElement
+
+When `TRUE`, permits the registered No Element entry in randomized spell-element results. It has no effect with `dragoonSpellElements: STOCK`. Default: `FALSE`.
+
+## dragoonSpellEffects
+
+Controls targeting and spell-effect behavior. Default: `STOCK`.
+
+| Value | Description |
+|---|---|
+| `STOCK` | Keeps the base spell's targeting and effects |
+| `SHUFFLE_PACKAGES` | Moves complete profiled targeting-and-effect plans using `dragoonSpellRandomizationPool` |
+| `RANDOMIZE_ARCHETYPE` | Generates one coherent primary archetype with compatible targeting, modifiers, and secondary effects |
+| `RANDOMIZE_INDEPENDENT` | Rolls enabled components independently, then rejects contradictory targets, invalid dead-target use, missing primary effects, and drains without a valid source |
+| `RANDOMIZE_RAW` | Independently rolls legacy target, flag, special-effect, multiplier, status, buff, and unknown bytes without semantic validation |
+
+`SHUFFLE_PACKAGES`, `RANDOMIZE_ARCHETYPE`, and `RANDOMIZE_INDEPENDENT` use Severed Chains' declarative spell-effect engine. They ensure the first unlock slot can affect a living target; if the enabled effect pool cannot produce such a spell, configuration initialization fails with a contextual error rather than silently substituting another effect. Declarative effects execute in this order: revive, cleanse, immediate HP/MP/SP restoration, damage, drains derived from actual loss, statuses, buffs or debuffs, then regeneration.
+
+`SHUFFLE_PACKAGES` preserves each complete profiled effect plan and performs a final swap when necessary so the first unlock slot works on a living target.
+
+`RANDOMIZE_RAW` is an intentionally unsafe compatibility mode. It guarantees only structurally valid integer values, registered elements, and nonnegative MP costs. Script-coupled or unknown bit combinations can be misleading, ineffective, or unusable and do not receive the first-slot comfort guarantee.
+
+## Dragoon spell effect pool
+
+The following toggles are dormant under `dragoonSpellEffects: STOCK` and default to `TRUE`. They control eligible components for package, archetype, and independent effect modes:
+
+| Entry | Effect |
+|---|---|
+| `dragoonSpellAllowDamage` | Direct damage |
+| `dragoonSpellAllowHealHp` | Immediate HP healing |
+| `dragoonSpellAllowRestoreMp` | Immediate MP restoration |
+| `dragoonSpellAllowRestoreSp` | Immediate SP restoration |
+| `dragoonSpellAllowRevive` | Revival of dead targets |
+| `dragoonSpellAllowCleanse` | Removal of configured statuses |
+| `dragoonSpellAllowDrainHp` | HP drain derived from actual damage or vital loss |
+| `dragoonSpellAllowDrainMp` | MP drain derived from actual vital loss |
+| `dragoonSpellAllowDrainSp` | SP drain derived from actual vital loss |
+| `dragoonSpellAllowStatus` | Status application |
+| `dragoonSpellAllowBuff` | Stat increases |
+| `dragoonSpellAllowDebuff` | Stat decreases |
+| `dragoonSpellAllowRegenHp` | Timed HP regeneration |
+| `dragoonSpellAllowRegenMp` | Timed MP regeneration |
+| `dragoonSpellAllowRegenSp` | Timed SP regeneration |
+
+## Dragoon spell engine boundary
+
+Irongoon randomizes player Dragoon spell metadata and profiled effect plans. Severed Chains resolves that metadata consistently for menu display, affordability, MP deduction, targeting, descriptions, the status screen, and combat. Declarative execution is SC engine functionality; Irongoon selects and caches the deterministic plan.
+
+Unlock sequencing needs no new SC event: Irongoon rebuilds complete character loadouts at `GameLoadedEvent`. Scalar metadata and targeting fit cleanly through SC's centralized `SpellStatsEvent` resolution, with `ResolveSpellDescriptionEvent` keeping menu text synchronized. Independently composable healing, revival, cleansing, drains, and regeneration require SC's declarative effect engine and therefore represent the major engine portion of this feature rather than a script-event-only change.
+
+Every randomized spell retains the base spell's registry identity, localized name, DEFF animation and sounds, and dragon battle stage. Independent animation or name randomization is not supported. Items, battle items, and healing items use separate item registries and `ITEM_MAGIC` execution paths and are never inspected or changed by this feature, even though retail data represents some of them similarly to spells.
+
+Other mods may opt a custom Dragoon spell into randomization by registering an Irongoon Dragoon spell capability profile through `GatherDragoonSpellProfilesEvent`. A profile declares whether metadata replacement, declarative effects, raw legacy fields, and presentation-only DEFF execution are safe, plus its stock effect plan and any targeting or archetype restrictions. A spell must both appear in a character's spell map and have a profile; an unprofiled custom spell remains stock.
+
+### Confirmed legacy metadata
+
+The following legacy fields have confirmed behavior. Irongoon does not assign invented meanings to undecoded bits:
+
+| Field | Confirmed behavior |
+|---|---|
+| `targetType_00 & 0x08` | Targets all |
+| `targetType_00 & 0x40` | Targets enemies; absence targets friendlies |
+| `targetType_00 & 0x80` | Selects retail offensive or defensive script routing; unsafe as an independent semantic toggle |
+| `flags_01 & 0x04` | Selects percentage-of-target-maximum-HP and buff or debuff calculation paths |
+| `flags_01 & 0x02` | Observed on drain-like spells but not independently implemented in Java |
+| `flags_01 & 0xf0` | Participates in special-effect and instant-effect handling |
+| `specialEffect_02` | Exposed to scripts but not sufficiently decoded for safe independent use |
+| `damageMultiplier_03` | Applies a discrete damage multiplier listed below |
+| `multi_04` | Adds to magic attack for ordinary spells; becomes a percentage of maximum HP under flag `0x04` |
+| `accuracy_05` | Spell or status hit accuracy |
+| `mp_06` | Displayed, affordability-checked, and deducted MP cost |
+| `statusChance_07` | Status application percentage |
+| `element_08` | Elemental damage, resistance, immunity, Dragoon Space, and HUD element |
+| `statusType_09` | Status bitset; retail resolution applies the first matching bit rather than every bit |
+| `buffType_0a` | Named stat-up and stat-down mask |
+| `_0b` | No confirmed current runtime behavior |
+
+Target profiles used by safe modes name the side as `SELF`, `ALLIES`, `ENEMIES`, or `ANY`; scope as `SINGLE` or `ALL`; and life state as `LIVING`, `DEAD`, or `ANY`.
+
+| Status bit | Status |
+|---|---|
+| `0x80` | Poison |
+| `0x40` | Dispirit |
+| `0x20` | Arm or weapon block |
+| `0x10` | Stun |
+| `0x08` | Fear |
+| `0x04` | Confusion |
+| `0x02` | Bewitchment |
+| `0x01` | Petrify |
+
+| Buff/debuff bit | Modifier |
+|---|---|
+| `0x80` | Defence up |
+| `0x40` | Magic defence up |
+| `0x20` | Attack up |
+| `0x10` | Magic attack up |
+| `0x08` | Defence down |
+| `0x04` | Magic defence down |
+| `0x02` | Attack down |
+| `0x01` | Magic attack down |
+
+| Multiplier bit | Damage multiplier |
+|---|---|
+| `0x01` | 8x |
+| `0x02` | 6x |
+| `0x04` | 5x |
+| `0x08` | 4x |
+| `0x10` | 3x |
+| `0x20` | 2x |
+| `0x40` | 1.5x |
+| `0x80` | 0.5x |
+| Any other value | 1x |
+
+### Example configurations
+
+A conservative configuration randomizes unlock order and bounded scalar metadata while preserving stock effect packages:
+
+```yaml
+dragoonSpellUnlocks: RANDOMIZE_SEQUENCE
+dragoonSpellStats: RANDOMIZE_BOUNDS
+dragoonSpellElements: SHUFFLE
+dragoonSpellEffects: STOCK
+```
+
+An independent configuration composes validated declarative effects from selected components:
+
+```yaml
+dragoonSpellEffects: RANDOMIZE_INDEPENDENT
+dragoonSpellAllowDamage: TRUE
+dragoonSpellAllowHealHp: TRUE
+dragoonSpellAllowRevive: TRUE
+dragoonSpellAllowDrainHp: TRUE
+dragoonSpellAllowStatus: TRUE
+dragoonSpellAllowRegenHp: TRUE
+dragoonSpellAllowRestoreMp: FALSE
+dragoonSpellAllowRestoreSp: FALSE
+```
+
+A raw configuration opts into undecoded legacy-field combinations and their usability risks:
+
+```yaml
+dragoonSpellStats: RANDOMIZE_RANDOM
+dragoonSpellElements: RANDOMIZE
+dragoonSpellEffects: RANDOMIZE_RAW
+```
+
 ## Monsters
 
 ## monsterTotalStatsPerLevel
