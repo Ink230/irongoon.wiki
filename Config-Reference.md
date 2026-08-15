@@ -240,12 +240,12 @@ Controls scalar spell metadata. Default: `STOCK`.
 
 | Value | Description |
 |---|---|
-| `STOCK` | Keeps stock power, MP cost, accuracy, and status chance |
+| `STOCK` | Keeps stock power, accuracy, and status chance |
 | `SHUFFLE` | Shuffles each enabled scalar field using `dragoonSpellRandomizationPool` |
 | `RANDOMIZE_BOUNDS` | Generates each enabled scalar field within its configured bounds |
 | `RANDOMIZE_RANDOM` | Seed-selects `STOCK`, `SHUFFLE`, or `RANDOMIZE_BOUNDS` independently for each enabled scalar field |
 
-All results are deterministic for the active Irongoon seed, character template, base spell, and configuration. Except under `dragoonSpellEffects: RANDOMIZE_RAW`, the first unlocked spell's MP cost is capped at the character's Dragoon-level-1 maximum MP.
+All results are deterministic for the active Irongoon seed, character template, base spell, and configuration. MP costs are controlled independently by `dragoonSpellMpCosts`.
 
 ## dragoonSpellRandomizePower
 
@@ -259,17 +259,27 @@ The minimum percentage of a spell's source potency used by bounded power generat
 
 The maximum percentage of a spell's source potency used by bounded power generation. Default: `150`.
 
-## dragoonSpellRandomizeMpCost
+## dragoonSpellMpCosts
 
-When `TRUE`, includes MP cost in `dragoonSpellStats`. Default: `TRUE`.
+Controls Dragoon spell MP costs independently of `dragoonSpellStats`. Default: `RANDOM_CAMPAIGN_CHARACTER`.
+
+| Value | Description |
+|---|---|
+| `STOCK` | Keeps each spell's stock MP cost |
+| `RANDOM_CAMPAIGN_UNLOCK` | Generates one seeded MP-cost progression by unlock slot and shares it across every character for the campaign; every first-slot spell has the same cost, every second-slot spell has the same cost, and so on |
+| `RANDOM_CAMPAIGN_CHARACTER` | Generates a separate seeded MP-cost progression for each character and keeps it for the campaign |
+| `RANDOM_BATTLE` | Generates a separate MP-cost progression for each character and keeps it for the current battle, then rerolls it for the next battle |
+| `RANDOM_TRANSFORM` | Generates a separate MP-cost progression for each character and keeps it for the current transformation, then rerolls it after detransforming and transforming again |
+
+Campaign modes reproduce their values from the active Irongoon seed. Battle and transformation modes intentionally reroll at their lifecycle boundary. Randomized values use `dragoonSpellMpCostLowerBound` and `dragoonSpellMpCostUpperBound`; they are never capped by Dragoon-level-1 maximum MP.
 
 ## dragoonSpellMpCostLowerBound
 
-The minimum generated MP cost. Default: `1`.
+Minimum generated MP cost for every non-`STOCK` MP-cost mode. Default: `1`.
 
 ## dragoonSpellMpCostUpperBound
 
-The maximum generated MP cost. Default: `80`.
+Maximum generated MP cost for every non-`STOCK` MP-cost mode. Default: `80`.
 
 ## dragoonSpellRandomizeAccuracy
 
