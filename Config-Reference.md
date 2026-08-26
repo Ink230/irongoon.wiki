@@ -645,7 +645,97 @@ With this value, the player may hold up to two of each individual item type.
 
 ## Additions
 
-There are currently no Addition-specific configuration keys in `config.yaml`.
+Addition assignments are fixed by the active campaign seed and rebuilt when a save loads. Irongoon only randomizes additions already assigned to each character. It does not move additions between characters, borrow animation packages, or insert, remove, reorder, or replace hits.
+
+All primary Addition modes default to `STOCK`. Dependent bounds and toggles are validated at load but ignored while their owning mode is `STOCK`.
+
+### additionUnlocks
+
+| Value | Description |
+|---|---|
+| `STOCK` | Uses the existing Addition unlock criteria |
+| `RANDOMIZE_SEQUENCE` | Selects a seeded mastery-gated Addition first, a different guaranteed starter, then assigns ordered ordinary unlock levels to a shuffled per-character sequence |
+
+`RANDOMIZE_SEQUENCE` uses only additions explicitly profiled as safe for unlock reordering. If a character has fewer than two compatible additions, that character keeps stock unlocks. Save loads recompute transient criteria, unlock state, unlock timestamp, and selected Addition from the campaign seed and current character level. Addition XP and Addition level remain campaign progression and persist whether the underlying stock Addition is locked or unlocked.
+
+### additionUnlockLevelLowerBound and additionUnlockLevelUpperBound
+
+Inclusive ordinary unlock-level range from `2` through `60`, defaulting to `2` and `60`. Level `1` is reserved for the single guaranteed starter. Levels are sampled without replacement when the range is large enough; otherwise ordered duplicate levels are allowed.
+
+### additionBaseStats
+
+Controls base damage and SP totals without transferring hit structures.
+
+| Value | Description |
+|---|---|
+| `STOCK` | Keeps stock damage and SP |
+| `SHUFFLE` | Shuffles totals within the stable compatible per-character Addition pool, then redistributes each total across the destination Addition's existing hits |
+| `RANDOMIZE_BOUNDS` | Applies the configured percentage bounds to each Addition's stock total |
+| `RANDOMIZE_RANDOM` | Deterministically chooses `STOCK`, `SHUFFLE`, or `RANDOMIZE_BOUNDS` per Addition and enabled field |
+
+`additionRandomizeDamage` and `additionRandomizeSp` independently enable the two fields. Their lower and upper bounds are `additionDamageLowerPercentBound`, `additionDamageUpperPercentBound`, `additionSpLowerPercentBound`, and `additionSpUpperPercentBound`, all defaulting to `50` and `150`.
+
+### additionLevelScaling
+
+Controls the per-level damage and SP multiplier curves. It has the same `STOCK`, `SHUFFLE`, `RANDOMIZE_BOUNDS`, and `RANDOMIZE_RANDOM` values as `additionBaseStats`. Shuffle candidates are grouped by level count and never transfer hit or animation data.
+
+`additionRandomizeDamageScaling` and `additionRandomizeSpScaling` independently enable the curves. Their lower and upper bounds are `additionDamageScalingLowerPercentBound`, `additionDamageScalingUpperPercentBound`, `additionSpScalingLowerPercentBound`, and `additionSpScalingUpperPercentBound`, all defaulting to `50` and `150`.
+
+### additionHitTiming
+
+| Value | Description |
+|---|---|
+| `STOCK` | Keeps stock timing |
+| `RANDOMIZE_BOUNDS` | Applies one coherent seeded percentage to each hit's permitted timing tuple |
+| `OVERRIDES` | Applies exact values from `mods/irongoon/addition-hit-overrides.csv` |
+| `RANDOMIZE_WITH_OVERRIDES` | Generates bounded timing first, then applies nonblank exact overrides |
+
+`additionHitTimingLowerPercentBound` and `additionHitTimingUpperPercentBound` default to `50` and `150`.
+
+The CSV header is:
+
+```csv
+additionId,hitNumber,totalFrames,overlayHitFrameOffset,totalSuccessFrames,overlayStartingFrameOffset
+```
+
+Addition IDs are full registry IDs and hit numbers are one-based. Blank timing values inherit the already resolved value. Duplicate Addition/hit rows, unavailable IDs, invalid hit numbers, negative values, and tuples where `totalFrames < overlayHitFrameOffset + totalSuccessFrames + 1` stop campaign initialization with an error.
+
+Only `totalFrames`, `overlayHitFrameOffset`, `totalSuccessFrames`, and `overlayStartingFrameOffset` may change. Hit count, order, final-hit markers, flags, animation scale, audio, camera movement, movement distance and speed, failure animation, models, and assets remain unchanged.
+
+### additionElements
+
+| Value | Description |
+|---|---|
+| `STOCK` | Adds no Addition element |
+| `RANDOMIZE` | Assigns each Addition a seeded registered element for the campaign |
+
+`additionNoElement` includes Severed Chains' No Element entry in the randomized pool when `TRUE`. The resolved Addition element is added to equipment attack elements, so SC's existing multi-element damage, immunity, Dragoon Space, and HUD behavior remains authoritative.
+
+### additionStatuses
+
+| Value | Description |
+|---|---|
+| `STOCK` | Adds no Addition status |
+| `RANDOMIZE` | Assigns one seeded status and chance to each Addition for the campaign |
+
+`additionStatusChanceLowerBound` and `additionStatusChanceUpperBound` are inclusive percentages from `0` through `100`, defaulting to `0` and `100`.
+
+The allowed pool is controlled by:
+
+- `additionStatusAllowPetrify`
+- `additionStatusAllowBewitch`
+- `additionStatusAllowConfuse`
+- `additionStatusAllowFear`
+- `additionStatusAllowStun`
+- `additionStatusAllowWeaponBlock`
+- `additionStatusAllowDispirit`
+- `additionStatusAllowPoison`
+
+At least one must be `TRUE` when status randomization is enabled. The status is eligible only after the entire Addition succeeds and rolls at most once. A configured equipment status mask suppresses the Addition status even when the later equipment roll fails because Severed Chains currently exposes one physical-status source per attack.
+
+### Modded additions
+
+Stock additions are explicitly profiled after registries populate. Third-party additions remain stock, including contextual element and status behavior, unless their mod registers an `AdditionProfile` through `GatherAdditionProfilesEvent` and opts into the applicable unlock, stat, scaling, or timing capabilities. Profiled additions participate only while assigned to that character; Irongoon never guesses that an unprofiled custom Addition is compatible.
 
 ## Data
 
