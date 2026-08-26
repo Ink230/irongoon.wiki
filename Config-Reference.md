@@ -154,6 +154,18 @@ When duplicates are disabled and the eligible pool is smaller than `battlePartyS
 
 ## Dragoons
 
+## enableAllDragoons
+
+| Value | Description |
+|---|---|
+| `STOCK` | Leaves Dragoon Spirit goods under normal story control |
+| `PERMANENTLY` | Grants all seven base Dragoon Spirits and prevents them from being removed |
+| `STORY_CONTROLLED` | Grants all seven base Dragoon Spirits initially, then allows story progression to control them |
+
+This option grants spirits only when starting a new campaign. It does not add missing spirits when loading an existing campaign. Severed Chains owns Dragoon level progression independently and initializes each character at Dragoon level 1.
+
+The goods retain their vanilla character mappings: Red unlocks Dart, Jade unlocks Lavitz and Albert, Silver unlocks Shana and Miranda, Dark unlocks Rose, Violet unlocks Haschel, Blue unlocks Meru, and Gold unlocks Kongol. Divine is not granted initially. With `PERMANENTLY`, Red remains protected when Divine is acquired, so both goods remain present.
+
 ## dragoonTotalStatsPerLevel
 
 Controls the total points available for Dragoon Attack, Magic Attack, Defense, and Magic Defense at each Dragoon level.
