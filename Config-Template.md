@@ -1,6 +1,8 @@
 ## Irongoon Randomizer config template
 
-Place the following in a file named `config.yaml` in the `mods/irongoon` folder, not the `US` folder.
+This is a complete editable template for current Irongoon `main` and the upcoming v0.5.0 schema. The latest published v0.4.16 release does not recognize every option below.
+
+Place the following in a file named `config.yaml` in the `mods/irongoon` folder, not the old `US` folder. Every value is explicit, so this preset is not a list of missing-key defaults and is not identical to the [bundled development preset](https://github.com/Ink230/irongoon/blob/main/mods/irongoon/config.yaml).
 
 ```yaml
 # Seed
@@ -147,7 +149,8 @@ useRandomSeedOnNewCampaign: TRUE
 battleStage: RANDOM
 battleStageList: []
 battleMusic: RANDOM
-escapeChance: RANDOMIZE_BOUNDS
+# Parsed for compatibility but currently not applied by Irongoon on current SC
+escapeChance: STOCK
 escapeChanceUpperBound: 99
 escapeChanceLowerBound: 1
 ```
