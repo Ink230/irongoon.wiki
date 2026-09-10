@@ -8,15 +8,13 @@ The work-in-progress Irongoon ruleset is available [here](https://gist.github.co
 
 ## Which version does this wiki document?
 
-The wiki tracks current Irongoon `main`, including the upcoming v0.5.0 schema. The latest published release is v0.4.16. Addition randomization, Dragoon spell randomization, and `enableAllDragoons` are current-main/v0.5.0 features and are not all available in v0.4.16.
+This wiki tracks Irongoon [`main.future`](https://github.com/Ink230/irongoon/tree/main.future), currently packaged as v0.5.1. Its rolling [Latest Irongoon Future](https://github.com/Ink230/irongoon/releases/tag/irongoon-future) prerelease includes matching Severed Chains `main.spike-testing` builds. Use the release notes for exact source revisions; rolling assets change when new builds publish.
 
 ## How do I install it?
 
-1. Download the desired archive from [Irongoon Releases](https://github.com/Ink230/irongoon/releases)
-2. Extract it into the Severed Chains `mods` directory without flattening the archive
-3. Confirm the configuration is located at `mods/irongoon/config.yaml`
+Follow the [installation instructions](Home#installation) for a matching Future bundle or mod-only installation. The official SC development updater can replace the bundled engine with an incompatible build; it does not update Irongoon.
 
-The old `mods/irongoon/US` data directory is no longer the configuration location
+Profiles are saved at `mods/irongoon/configs/<name>-ig.yaml`. `mods/irongoon/config.yaml` is the Legacy fallback when no profiles are found; the old `mods/irongoon/US` data directory is not a configuration location
 
 ## Where can I build a configuration?
 
@@ -26,11 +24,19 @@ The old `mods/irongoon/US` data directory is no longer the configuration locatio
 
 Option names and enum values are case-sensitive
 
-## When is `config.yaml` reloaded?
+## When are profile changes applied?
 
-Irongoon reloads the file when a save is loaded. Most resolved stats and campaign-stable assignments are then rebuilt from the active configuration and seed.
+New campaigns use staged Irongoon settings from their selected SC preset or YAML profile. If no snapshot exists, Irongoon selects a profile, falling back to Legacy `config.yaml` when no profiles are found, then to Blueprint when no usable configuration is available. Profile selection tries the remembered filename when enabled, `default-ig.yaml`, then other profiles in filename order, skipping invalid automatic candidates with warnings.
+
+Campaign saves contain a canonical configuration snapshot. Loading an existing campaign applies that snapshot without rereading its source file. To apply an edited file, use **Rescan Profiles**, select it under **Load YAML Profile**, then choose **Use settings**. New campaigns apply it when they start; existing campaigns require saving and reloading. The first load of an older campaign without a snapshot prefers legacy `config.yaml` for migration, even if newer profile files exist.
 
 Some settings are new-campaign lifecycle settings and cannot be fully applied to an existing save. These include `enableAllCharacters` and `enableAllDragoons`. Use Severed Chains' game-state editor when an existing save needs party or inventory correction.
+
+## How do SC presets relate to YAML profiles?
+
+Irongoon contributes a read-only **Irongoon (Blueprint)** SC preset containing its shipped defaults. Select it and use SC's **Add** action to create an editable copy. Edit Irongoon settings, choose **Use settings**, then return to SC's preset editor and confirm its save prompt. Declining that prompt discards the preset draft.
+
+**Active Configuration** identifies the SC preset; **(Modified)** remains while the current SC settings or Irongoon draft differ from it, including after **Use settings**. Loading YAML does not turn that file into the active SC preset. **Use settings** stages settings without writing YAML. **Save YAML Profile**, **Save YAML As...**, and **Rename YAML Profile** are explicit file operations. Blueprint settings can be used in a campaign without creating a YAML file.
 
 ## How do seeds work?
 
@@ -48,9 +54,9 @@ Persistent progression such as Addition XP and Addition level remains save data,
 
 ## Why did configuration loading stop with an error?
 
-Current Irongoon validates bounds, required effect pools, external tables, registry IDs, and compatible profile data. It fails loudly instead of silently replacing an invalid explicit configuration.
+Current Irongoon validates bounds, required effect pools, external tables, registry IDs, and compatible profile data. An explicit invalid profile load fails without changing the current selection or source file. Automatic profile selection can skip invalid candidates with warnings. Unknown YAML keys are ignored with warnings; invalid values for known settings fail validation.
 
-Read the complete exception, correct the named option or source row, and reload the save. Common causes include a lower bound above its upper bound, no enabled Addition statuses, or no usable Dragoon spell effect type.
+Read the complete exception and correct the named option or source row. For profile changes, load the corrected file and choose **Use settings**, then save and reload an existing campaign. Common causes include a lower bound above its upper bound, no enabled Addition statuses, or no usable Dragoon spell effect type.
 
 ## Do custom spells and Additions participate automatically?
 

@@ -24,7 +24,7 @@ Parents select and invoke behavior. Leaves perform one bounded operation and do 
 - `parse.external` owns file syntax parsing
 - `parse.game` owns table-to-game conversion
 - `parse.schema` owns table validation
-- `config` owns the current YAML configuration snapshot
+- `IrongoonConfig` applies the current campaign configuration snapshot; profiles and their persisted snapshots are owned by the configuration profile and campaign leaves
 - `data` owns closed option enums and serialized identifiers
 - `models` owns domain and transport values
 

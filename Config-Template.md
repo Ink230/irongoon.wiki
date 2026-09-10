@@ -1,8 +1,8 @@
 ## Irongoon Randomizer config template
 
-This is a complete editable template for current Irongoon `main` and the upcoming v0.5.0 schema. The latest published v0.4.16 release does not recognize every option below.
+This is a complete custom profile for Irongoon [`main.future`](https://github.com/Ink230/irongoon/tree/main.future), currently packaged as v0.5.1. Its explicit values differ from the shipped **Blueprint** defaults.
 
-Place the following in a file named `config.yaml` in the `mods/irongoon` folder, not the old `US` folder. Every value is explicit, so this preset is not a list of missing-key defaults and is not identical to the [bundled development preset](https://github.com/Ink230/irongoon/blob/main/mods/irongoon/config.yaml).
+Save it as `mods/irongoon/configs/<name>-ig.yaml`, then choose **Rescan Profiles**, **Load YAML Profile**, and **Use settings** in Irongoon's configuration screen. New campaigns apply staged settings when they start; existing campaigns require saving and reloading. `config.yaml` remains the Legacy fallback when no profiles are found. The rolling [Latest Irongoon Future](https://github.com/Ink230/irongoon/releases/tag/irongoon-future) prerelease includes matching Severed Chains `main.spike-testing` builds.
 
 ```yaml
 # Seed
@@ -44,6 +44,7 @@ additionStatusAllowDispirit: TRUE
 additionStatusAllowPoison: TRUE
 # Characters
 bodyTotalStatsPerLevel: RANDOMIZE_BOUNDS_PER_LEVEL
+bodyTotalStatsBounds: STOCK
 bodyTotalStatsDistributionPerLevel: RANDOM
 hpStatPerLevel: RANDOMIZE_BOUNDS_PER_LEVEL
 hpStatUpperPercentBound: 150
@@ -64,6 +65,7 @@ battlePartyDuplicates: TRUE
 # Dragoons
 enableAllDragoons: PERMANENTLY # only works on new campaign start
 dragoonTotalStatsPerLevel: RANDOMIZE_BOUNDS_PER_LEVEL
+dragoonStatsBounds: STOCK
 dragoonTotalStatsDistributionPerLevel: RANDOM
 dragoonElements: RANDOM_CAMPAIGN
 dragoonNoElement: FALSE

@@ -1,10 +1,12 @@
 # Irongoon configuration reference
 
-This reference tracks current Irongoon `main`, including the upcoming v0.5.0 schema. The latest published v0.4.16 release does not contain every Addition, Dragoon spell, or Dragoon Spirit option described below.
+This reference tracks Irongoon [`main.future`](https://github.com/Ink230/irongoon/tree/main.future), currently packaged as v0.5.1. Its rolling [Latest Irongoon Future](https://github.com/Ink230/irongoon/releases/tag/irongoon-future) prerelease includes matching Severed Chains `main.spike-testing` builds. Use the release notes for exact source revisions; rolling assets change when new builds publish.
 
-Irongoon reloads `config.yaml` when a save is loaded, so Severed Chains does not need to be restarted after most configuration changes. Place the file at `mods/irongoon/config.yaml`, not inside the old `US` folder.
+Profiles are YAML files in `mods/irongoon/configs` whose names end in `-ig.yaml`. In the Irongoon configuration screen, use **Rescan Profiles**, **Load YAML Profile**, and **Save YAML As...** to manage them. If no profiles are found, the older `mods/irongoon/config.yaml` is available as the Legacy fallback; saving it creates `configs/legacy-ig.yaml`. Do not place profiles in the old `US` folder.
 
-Option names and enum values are case-sensitive. This reference follows the bundled `config.yaml` order. A documented default is the value used when a key is missing; the explicit values in the bundled preset and [Config Template](Config-Template) can intentionally differ.
+Each campaign stores a canonical configuration snapshot. New campaigns use their staged snapshot, including settings selected through an SC preset; if none exists, Irongoon selects a YAML profile or its Blueprint fallback. Loading a saved campaign applies its snapshot rather than rereading the source file. To apply an edited file, select it with **Load YAML Profile** and choose **Use settings**. Existing campaigns then require saving and reloading. **Active Configuration** identifies the SC preset and retains **(Modified)** after staging until the preset is saved. **Save YAML As...** creates a separate profile file; it is not required to use Blueprint settings in a campaign.
+
+Option names and enum values are case-sensitive. Missing keys use the shipped [Irongoon Blueprint](https://github.com/Ink230/irongoon/blob/main.future/src/main/java/lod/irongoon/config/presets/IrongoonBlueprint.java) defaults. The [Config Template](Config-Template) and web builder are explicit custom presets and can differ from those defaults. Unknown keys are ignored with warnings; invalid values for known keys fail validation.
 
 ## Seed
 
@@ -26,6 +28,16 @@ Controls the total points available for Attack, Magic Attack, Defense, and Magic
 | `MAINTAIN_STOCK` | Keeps each character's stock total, then redistributes it using `bodyTotalStatsDistributionPerLevel` |
 | `AVERAGE_ALL_CHARACTERS` | Uses the average total across all characters at that level, then redistributes it |
 | `STOCK` | Uses the stock stat values without redistributing them |
+
+## bodyTotalStatsBounds
+
+Accepted schema field reserved for character total-stat bounds. Current runtime does not consume it, so every value has the same current behavior.
+
+| Value | Description |
+|---|---|
+| `STOCK` | Accepted; currently no runtime effect |
+| `RANDOM_MODIFIER` | Accepted; currently no runtime effect |
+| `RANDOM_MODIFIER_CUSTOM_UPPER_BOUND` | Accepted; currently no runtime effect |
 
 ## bodyTotalStatsDistributionPerLevel
 
@@ -179,6 +191,16 @@ Controls the total points available for Dragoon Attack, Magic Attack, Defense, a
 | `AVERAGE_ALL_CHARACTERS` | Uses the average Dragoon total across all characters at that level, then redistributes it |
 | `STOCK` | Uses the stock Dragoon stat values without redistributing them |
 
+## dragoonStatsBounds
+
+Accepted schema field reserved for Dragoon total-stat bounds. Current runtime does not consume it, so every value has the same current behavior.
+
+| Value | Description |
+|---|---|
+| `STOCK` | Accepted; currently no runtime effect |
+| `RANDOM_MODIFIER` | Accepted; currently no runtime effect |
+| `RANDOM_MODIFIER_CUSTOM_UPPER_BOUND` | Accepted; currently no runtime effect |
+
 ## dragoonTotalStatsDistributionPerLevel
 
 Controls how the selected total is distributed among the four Dragoon stats.
@@ -226,7 +248,7 @@ This forces Dart to Fire and Shana to `example_mod:cosmic`, while Lavitz and all
 
 ## dragoonSpellUnlocks
 
-Controls which Dragoon spell occupies each character's existing unlock slot. Default: `STOCK`.
+Controls which Dragoon spell occupies each character's existing unlock slot. Blueprint default: `RANDOMIZE_SEQUENCE`.
 
 | Value | Description |
 |---|---|
@@ -250,7 +272,7 @@ This setting does not add items, battle items, or healing items to any pool.
 
 ## dragoonSpellStats
 
-Controls scalar spell metadata. Default: `STOCK`.
+Controls scalar spell metadata. Blueprint default: `RANDOMIZE_BOUNDS`.
 
 | Value | Description |
 |---|---|
@@ -271,11 +293,11 @@ The minimum percentage of a spell's source potency used by bounded power generat
 
 ## dragoonSpellPowerUpperPercentBound
 
-The maximum percentage of a spell's source potency used by bounded power generation. Default: `150`.
+The maximum percentage of a spell's source potency used by bounded power generation. Blueprint default: `250`.
 
 ## dragoonSpellMpCosts
 
-Controls Dragoon spell MP costs independently from `dragoonSpellStats`. Missing-key default: `STOCK`. The current bundled preset and Config Template explicitly use `RANDOM_CAMPAIGN_CHARACTER`.
+Controls Dragoon spell MP costs independently from `dragoonSpellStats`. Blueprint default: `RANDOM_CAMPAIGN_CHARACTER`.
 
 | Value | Description |
 |---|---|
@@ -289,11 +311,11 @@ Campaign modes reproduce their values from the active Irongoon seed. Battle and 
 
 ## dragoonSpellMpCostLowerBound
 
-Minimum generated MP cost for every non-`STOCK` MP-cost mode. Default: `1`.
+Minimum generated MP cost for every non-`STOCK` MP-cost mode. Blueprint default: `5`.
 
 ## dragoonSpellMpCostUpperBound
 
-Maximum generated MP cost for every non-`STOCK` MP-cost mode. Default: `80`.
+Maximum generated MP cost for every non-`STOCK` MP-cost mode. Blueprint default: `120`.
 
 ## dragoonSpellRandomizeAccuracy
 
@@ -301,7 +323,7 @@ When `TRUE`, includes spell and status hit accuracy in `dragoonSpellStats`. Defa
 
 ## dragoonSpellAccuracyLowerBound
 
-The minimum generated accuracy percentage. Default: `75`.
+The minimum generated accuracy percentage. Blueprint default: `90`.
 
 ## dragoonSpellAccuracyUpperBound
 
@@ -313,7 +335,7 @@ When `TRUE`, includes status chance when the resolved spell applies a status. De
 
 ## dragoonSpellStatusChanceLowerBound
 
-The minimum generated status application percentage. Default: `25`.
+The minimum generated status application percentage. Blueprint default: `35`.
 
 ## dragoonSpellStatusChanceUpperBound
 
@@ -321,7 +343,7 @@ The maximum generated status application percentage. Default: `100`.
 
 ## dragoonSpellElements
 
-Controls each profiled player Dragoon spell's attack element. Default: `STOCK`.
+Controls each profiled player Dragoon spell's attack element. Blueprint default: `SHUFFLE`.
 
 | Value | Description |
 |---|---|
@@ -335,7 +357,7 @@ When `TRUE`, permits the registered No Element entry in randomized spell-element
 
 ## dragoonSpellEffects
 
-Controls targeting and spell-effect behavior. Default: `STOCK`.
+Controls targeting and spell-effect behavior. Blueprint default: `RANDOMIZE_INDEPENDENT`.
 
 | Value | Description |
 |---|---|
@@ -665,7 +687,7 @@ With this value, the player may hold up to two of each individual item type.
 
 Addition assignments are fixed by the active campaign seed and rebuilt when a save loads. Irongoon only randomizes additions already assigned to each character. It does not move additions between characters, borrow animation packages, or insert, remove, reorder, or replace hits.
 
-All primary Addition modes default to `STOCK`. Dependent bounds and toggles are validated at load but ignored while their owning mode is `STOCK`.
+Blueprint uses `RANDOMIZE_SEQUENCE` for `additionUnlocks`, `RANDOMIZE_BOUNDS` for `additionBaseStats` and `additionLevelScaling`, `RANDOMIZE` for `additionElements` and `additionStatuses`, and `STOCK` for `additionHitTiming`. Dependent bounds and toggles are validated on load but ignored while their owning mode is `STOCK`.
 
 ### additionUnlocks
 
@@ -678,7 +700,7 @@ All primary Addition modes default to `STOCK`. Dependent bounds and toggles are 
 
 ### additionUnlockLevelLowerBound and additionUnlockLevelUpperBound
 
-Inclusive ordinary unlock-level range from `2` through `60`, defaulting to `2` and `60`. Level `1` is reserved for the single guaranteed starter. Levels are sampled without replacement when the range is large enough; otherwise ordered duplicate levels are allowed.
+Inclusive ordinary unlock-level range from `2` through `60`; Blueprint uses `2` through `30`. Level `1` is reserved for the single guaranteed starter. Levels are sampled without replacement when the range is large enough; otherwise ordered duplicate levels are allowed.
 
 ### additionBaseStats
 
@@ -691,13 +713,13 @@ Controls base damage and SP totals without transferring hit structures.
 | `RANDOMIZE_BOUNDS` | Applies the configured percentage bounds to each Addition's stock total |
 | `RANDOMIZE_RANDOM` | Deterministically chooses `STOCK`, `SHUFFLE`, or `RANDOMIZE_BOUNDS` per Addition and enabled field |
 
-`additionRandomizeDamage` and `additionRandomizeSp` independently enable the two fields. Their lower and upper bounds are `additionDamageLowerPercentBound`, `additionDamageUpperPercentBound`, `additionSpLowerPercentBound`, and `additionSpUpperPercentBound`, all defaulting to `50` and `150`.
+`additionRandomizeDamage` and `additionRandomizeSp` independently enable the two fields and default to `TRUE`. Blueprint uses `additionDamageLowerPercentBound: 50`, `additionDamageUpperPercentBound: 150`, `additionSpLowerPercentBound: 50`, and `additionSpUpperPercentBound: 250`.
 
 ### additionLevelScaling
 
 Controls the per-level damage and SP multiplier curves. It has the same `STOCK`, `SHUFFLE`, `RANDOMIZE_BOUNDS`, and `RANDOMIZE_RANDOM` values as `additionBaseStats`. Shuffle candidates are grouped by level count and never transfer hit or animation data.
 
-`additionRandomizeDamageScaling` and `additionRandomizeSpScaling` independently enable the curves. Their lower and upper bounds are `additionDamageScalingLowerPercentBound`, `additionDamageScalingUpperPercentBound`, `additionSpScalingLowerPercentBound`, and `additionSpScalingUpperPercentBound`, all defaulting to `50` and `150`.
+`additionRandomizeDamageScaling` and `additionRandomizeSpScaling` independently enable the curves and default to `TRUE`. Blueprint uses `additionDamageScalingLowerPercentBound: 50`, `additionDamageScalingUpperPercentBound: 150`, `additionSpScalingLowerPercentBound: 50`, and `additionSpScalingUpperPercentBound: 250`.
 
 ### additionHitTiming
 
@@ -736,7 +758,7 @@ Only `totalFrames`, `overlayHitFrameOffset`, `totalSuccessFrames`, and `overlayS
 | `STOCK` | Adds no Addition status |
 | `RANDOMIZE` | Assigns one seeded status and chance to each Addition for the campaign |
 
-`additionStatusChanceLowerBound` and `additionStatusChanceUpperBound` are inclusive percentages from `0` through `100`, defaulting to `0` and `100`.
+`additionStatusChanceLowerBound` and `additionStatusChanceUpperBound` are inclusive percentages from `0` through `100`; Blueprint uses `35` through `100`.
 
 The allowed pool is controlled by:
 
